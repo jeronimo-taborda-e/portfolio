@@ -1,0 +1,31 @@
+/*
+ * Paleta: blanco y negro más un solo color, menta.
+ * Los valores con light-dark() cambian solos según el tema del sistema.
+ */
+:root {
+  color-scheme: light dark;
+
+  --black: #0b0b0b;
+  --white: #ffffff;
+  --mint: #b8f5d0;
+  --mint-strong: #8eeab6;
+
+  --bg: light-dark(var(--white), var(--black));
+  --ink: light-dark(var(--black), #f2f2f2);
+  --muted: light-dark(#474747, #a8a8a8);
+  --line: light-dark(var(--black), #f2f2f2);
+  --surface: light-dark(var(--white), #151515);
+  --shadow-color: light-dark(var(--black), var(--mint));
+  --highlight: light-dark(var(--black), var(--mint));
+
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, 'Liberation Mono', monospace;
+
+  --border: 2px solid var(--line);
+  --radius: 18px;
+
+  --nav-h: 72px;
+  --max: 1240px;
+  --gutter: max(5vw, 16px);
+}

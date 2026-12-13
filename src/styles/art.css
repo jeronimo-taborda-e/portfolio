@@ -1,0 +1,84 @@
+/*
+ * Ilustraciones SVG (inicio y portadas de proyectos).
+ * Siempre van sobre el campo menta, así que usan colores fijos y no cambian con el tema.
+ */
+.art-paper,
+.art-white {
+  fill: var(--white);
+}
+
+.art-ink,
+.art-shadow {
+  fill: var(--black);
+}
+
+.art-mint {
+  fill: var(--mint);
+}
+
+.art-mint-strong {
+  fill: var(--mint-strong);
+}
+
+.art-soft {
+  fill: #d6d6d6;
+}
+
+.art-none {
+  fill: none;
+}
+
+.art-stroke {
+  stroke: var(--black);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art-stroke-thin {
+  stroke: var(--black);
+  stroke-width: 2;
+}
+
+.art-pixels {
+  shape-rendering: crispEdges;
+}
+
+.art-center {
+  text-anchor: middle;
+}
+
+.art-small {
+  fill: var(--black);
+  font: 500 11px var(--font-mono);
+}
+
+.art-code {
+  fill: var(--white);
+  font: 500 11px var(--font-mono);
+}
+
+.art-code--mint {
+  fill: var(--mint);
+}
+
+.art-code--muted {
+  fill: #8f8f8f;
+}
+
+.art-label {
+  fill: var(--black);
+  font: 700 13px var(--font-display);
+}
+
+.art-button {
+  fill: var(--white);
+  font: 700 13px var(--font-display);
+}
+
+.art-cursor {
+  fill: var(--black);
+  stroke: var(--white);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}

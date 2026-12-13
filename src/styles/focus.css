@@ -1,0 +1,84 @@
+/* Franja oscura "Lo que hago": siempre oscura, en los dos temas. */
+.focus {
+  --ink: #f2f2f2;
+  --muted: #a8a8a8;
+  border-block: 2px solid var(--black);
+  background: var(--black);
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .focus {
+    border-color: #f2f2f2;
+    background: #161616;
+  }
+}
+
+.focus__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.focus__item {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding-block: 32px;
+  border-top: 2px solid rgb(255 255 255 / 0.14);
+}
+
+.focus__item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.focus__item h3 {
+  font-size: 1.5rem;
+}
+
+.focus__item p {
+  max-width: 38ch;
+  color: var(--muted);
+}
+
+.focus__icon {
+  width: 60px;
+  height: 60px;
+}
+
+.icon-tile {
+  fill: var(--mint);
+}
+
+.icon-line {
+  fill: none;
+  stroke: var(--black);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-dot {
+  fill: var(--black);
+}
+
+@media (min-width: 860px) {
+  .focus__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .focus__item {
+    padding: 0 clamp(24px, 3vw, 44px);
+    border-top: 0;
+    border-left: 2px solid rgb(255 255 255 / 0.14);
+  }
+
+  .focus__item:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .focus__item:last-child {
+    padding-right: 0;
+  }
+}
