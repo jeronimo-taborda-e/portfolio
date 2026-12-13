@@ -1,27 +1,39 @@
 /*
  * Ilustraciones SVG (inicio y portadas de proyectos).
- * Siempre van sobre el campo menta, así que usan colores fijos y no cambian con el tema.
+ * Siempre van sobre el campo de color, así que usan sus propios tokens (--art-*).
  */
-.art-paper,
-.art-white {
-  fill: var(--white);
+.art-paper {
+  fill: var(--art-paper);
 }
 
-.art-ink,
+.art-ink {
+  fill: var(--art-ink);
+}
+
+/* Pantallas oscuras: respuesta de la API, terminal y ventana del juego. */
+.art-screen {
+  fill: var(--art-screen);
+}
+
 .art-shadow {
-  fill: var(--black);
+  fill: var(--art-shadow);
 }
 
-.art-mint {
-  fill: var(--mint);
+.art-accent {
+  fill: var(--art-accent);
 }
 
-.art-mint-strong {
-  fill: var(--mint-strong);
+.art-accent-strong {
+  fill: var(--art-accent-strong);
+}
+
+/* Estrellas y personaje sobre las pantallas. */
+.art-sprite {
+  fill: var(--art-sprite);
 }
 
 .art-soft {
-  fill: #d6d6d6;
+  fill: var(--art-soft);
 }
 
 .art-none {
@@ -29,15 +41,15 @@
 }
 
 .art-stroke {
-  stroke: var(--black);
-  stroke-width: 3;
+  stroke: var(--art-stroke);
+  stroke-width: var(--art-stroke-w);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .art-stroke-thin {
-  stroke: var(--black);
-  stroke-width: 2;
+  stroke: var(--art-stroke);
+  stroke-width: var(--art-stroke-thin-w);
 }
 
 .art-pixels {
@@ -49,36 +61,103 @@
 }
 
 .art-small {
-  fill: var(--black);
+  fill: var(--art-ink);
   font: 500 11px var(--font-mono);
 }
 
 .art-code {
-  fill: var(--white);
+  fill: var(--art-code);
   font: 500 11px var(--font-mono);
 }
 
-.art-code--mint {
-  fill: var(--mint);
+.art-code--accent {
+  fill: var(--art-code-accent);
 }
 
 .art-code--muted {
-  fill: #8f8f8f;
-}
-
-.art-label {
-  fill: var(--black);
-  font: 700 13px var(--font-display);
+  fill: var(--art-code-muted);
 }
 
 .art-button {
-  fill: var(--white);
+  fill: var(--art-on-ink);
   font: 700 13px var(--font-display);
 }
 
 .art-cursor {
-  fill: var(--black);
-  stroke: var(--white);
+  fill: var(--art-ink);
+  stroke: var(--art-paper);
   stroke-width: 2;
   stroke-linejoin: round;
+}
+
+/*
+ * Datos dibujados en las portadas de proyectos: rejillas, calles, aristas,
+ * ondas, rutas y zonas. El cian es el del tema (--art-code-accent).
+ */
+.art-highlight {
+  fill: var(--art-code-accent);
+}
+
+.art-line,
+.art-trace {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art-line {
+  stroke: var(--art-soft);
+  stroke-width: 2;
+}
+
+.art-line--thin {
+  stroke-width: 1;
+}
+
+.art-line--road {
+  stroke-width: 7;
+}
+
+.art-trace {
+  stroke: var(--art-code-accent);
+  stroke-width: 2.5;
+}
+
+.art-trace--violet {
+  stroke: var(--art-accent-strong);
+}
+
+.art-dashed {
+  stroke-dasharray: 3 5;
+}
+
+.art-zone {
+  fill: var(--art-code-accent);
+  fill-opacity: 0.14;
+}
+
+.art-zone--violet {
+  fill: var(--art-accent-strong);
+  fill-opacity: 0.2;
+}
+
+/* Etiquetas inclinadas */
+.art-sticker__label {
+  font: 700 13px var(--font-display);
+}
+
+.art-sticker--accent .art-sticker__shape {
+  fill: var(--art-sticker);
+}
+
+.art-sticker--accent .art-sticker__label {
+  fill: var(--art-sticker-ink);
+}
+
+.art-sticker--paper .art-sticker__shape {
+  fill: var(--art-sticker-alt);
+}
+
+.art-sticker--paper .art-sticker__label {
+  fill: var(--art-sticker-alt-ink);
 }

@@ -13,3 +13,15 @@ export const PLAYER = [
 ] as const
 
 export const ENEMY = ['..XX..', '.XXXX.', 'X.XX.X', 'XXXXXX'] as const
+
+/** Tanque del convoy de war-graph, mirando a la derecha. */
+export const TANK = [
+  '...XXX....',
+  '..XXXXXXXX',
+  'XXXXXXXX..',
+  'XXXXXXXX..',
+  '.X.X.X.X..',
+] as const
+
+/** Torre de defensa de war-graph. */
+export const TOWER = ['X.X.X', 'XXXXX', '.XXX.', '.X.X.', '.XXX.'] as const

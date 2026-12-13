@@ -1,39 +1,31 @@
-/* Franja oscura "Lo que hago": siempre oscura, en los dos temas. */
+/* Franja «Lo que hago»: sus colores salen de los tokens --band-*. */
 .focus {
-  --ink: #f2f2f2;
-  --muted: #a8a8a8;
-  border-block: 2px solid var(--black);
-  background: var(--black);
+  --ink: var(--band-ink);
+  --muted: var(--band-muted);
+  border-block: var(--border-w) solid var(--band-edge);
+  background: var(--band-bg);
   color: var(--ink);
 }
 
-@media (prefers-color-scheme: dark) {
-  .focus {
-    border-color: #f2f2f2;
-    background: #161616;
-  }
-}
-
+/* Tres tarjetas de vidrio. */
 .focus__list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
 }
 
 .focus__item {
   display: grid;
   align-content: start;
   gap: 16px;
-  padding-block: 32px;
-  border-top: 2px solid rgb(255 255 255 / 0.14);
-}
-
-.focus__item:first-child {
-  padding-top: 0;
-  border-top: 0;
+  padding: 28px;
+  border: var(--border-w) solid var(--band-rule);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.035);
 }
 
 .focus__item h3 {
-  font-size: 1.5rem;
+  font-size: 1.375rem;
 }
 
 .focus__item p {
@@ -47,38 +39,53 @@
 }
 
 .icon-tile {
-  fill: var(--mint);
+  fill: var(--icon-tile);
+  rx: 16px;
 }
 
 .icon-line {
   fill: none;
-  stroke: var(--black);
-  stroke-width: 3;
+  stroke: var(--icon-ink);
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .icon-dot {
-  fill: var(--black);
+  fill: var(--icon-ink);
 }
 
-@media (min-width: 860px) {
+/*
+ * Tableta: las tarjetas siguen una debajo de otra, pero el icono pasa a la izquierda
+ * del título y del texto para no dejar media tarjeta vacía.
+ */
+@media (min-width: 640px) and (max-width: 1039.98px) {
+  .focus__item {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'icon title'
+      'icon text';
+    align-items: start;
+    gap: 8px 28px;
+  }
+
+  .focus__icon {
+    grid-area: icon;
+  }
+
+  .focus__item h3 {
+    grid-area: title;
+  }
+
+  .focus__item p {
+    grid-area: text;
+    max-width: 60ch;
+  }
+}
+
+/* Tres columnas solo cuando cada tarjeta tiene sitio para un texto cómodo. */
+@media (min-width: 1040px) {
   .focus__list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .focus__item {
-    padding: 0 clamp(24px, 3vw, 44px);
-    border-top: 0;
-    border-left: 2px solid rgb(255 255 255 / 0.14);
-  }
-
-  .focus__item:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .focus__item:last-child {
-    padding-right: 0;
   }
 }

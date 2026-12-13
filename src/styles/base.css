@@ -20,14 +20,27 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Las luces de fondo quedan fijas mientras se recorre la página. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(42% 38% at 8% 2%, rgb(124 92 255 / 0.32), transparent 72%),
+    radial-gradient(36% 32% at 96% 18%, rgb(94 231 245 / 0.16), transparent 72%),
+    radial-gradient(48% 40% at 72% 104%, rgb(255 143 208 / 0.13), transparent 72%);
+  pointer-events: none;
+}
+
 h1,
 h2,
 h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: var(--display-weight);
   line-height: 1.05;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--display-tracking);
   text-wrap: balance;
 }
 
@@ -62,8 +75,8 @@ button {
 }
 
 ::selection {
-  background: var(--mint);
-  color: var(--black);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .sr-only {

@@ -27,7 +27,7 @@ src/
 │   └── art/              # ilustraciones SVG: inicio, portadas e iconos
 ├── styles/               # TODOS los estilos del proyecto
 │   ├── main.css          # punto de entrada: importa el resto en orden
-│   ├── tokens.css        # colores, fuentes y medidas
+│   ├── tokens.css        # colores, fuentes y medidas (tema «Aurora»)
 │   └── ...               # un archivo por sección
 ├── App.tsx
 └── main.tsx
@@ -35,9 +35,10 @@ src/
 
 ## Diseño
 
-- Blanco y negro más un solo color (menta `#b8f5d0`), con bordes marcados y sombras sólidas.
-- Tipografías: Space Grotesk (títulos) e Inter (texto), servidas desde el propio sitio con Fontsource.
-- Se adapta solo al tema claro u oscuro del sistema.
+El estilo de la página se llama «Aurora»: paneles de vidrio translúcido sobre luces de
+fondo violeta y cian, con Sora en los títulos e Inter en el texto. Es siempre oscuro.
+
+Las fuentes se sirven desde el propio sitio con Fontsource.
 
 ## Editar el contenido
 

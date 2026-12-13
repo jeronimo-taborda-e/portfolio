@@ -1,5 +1,6 @@
 import { focusAreas } from '../data/portfolio.ts'
 import FocusIcon from './art/FocusIcon.tsx'
+import TechText from './tech/TechText.tsx'
 
 export default function Focus() {
   return (
@@ -12,7 +13,9 @@ export default function Focus() {
           <li key={area.title} className="focus__item">
             <FocusIcon name={area.icon} />
             <h3>{area.title}</h3>
-            <p>{area.description}</p>
+            <p>
+              <TechText text={area.description} />
+            </p>
           </li>
         ))}
       </ul>

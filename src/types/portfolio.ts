@@ -1,5 +1,8 @@
+import type { TechName } from '../data/techRegistry.ts'
+
 export interface SocialLink {
-  label: string
+  /** Sitio de la red: debe estar en el registro de herramientas para mostrar su logo. */
+  label: TechName
   url: string
 }
 
@@ -12,9 +15,11 @@ export interface Profile {
   about: string[]
   email: string
   socials: SocialLink[]
+  /** Frase del pie de página sobre cómo está hecha la página. Las herramientas que nombra llevan su logo. */
+  builtWith: string
 }
 
-export type FocusIconName = 'web' | 'api' | 'game'
+export type FocusIconName = 'web' | 'api' | 'game' | 'database'
 
 export interface FocusArea {
   icon: FocusIconName
@@ -24,16 +29,21 @@ export interface FocusArea {
 
 export interface SkillGroup {
   category: string
-  items: string[]
+  items: TechName[]
 }
 
-export type ProjectCover = 'game' | 'web'
+export type ProjectCover = 'seismic' | 'graph' | 'rag' | 'map'
 
 export interface Project {
   title: string
   description: string
-  tags: string[]
+  tags: TechName[]
+  /** Ilustración SVG de respaldo: se muestra si no hay `image`. */
   cover: ProjectCover
+  /** Nombre del archivo de la captura dentro de src/assets/, con extensión (p. ej. «mi-app.png»). */
+  image?: string
+  /** Texto alternativo de la captura. Por defecto, «Captura de {title}». */
+  imageAlt?: string
   /** Enlace al código. Si se omite, no se muestra. */
   repo?: string
   /** Enlace a la versión publicada. Si se omite, no se muestra. */

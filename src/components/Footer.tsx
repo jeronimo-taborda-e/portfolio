@@ -1,4 +1,5 @@
 import { profile } from '../data/portfolio.ts'
+import TechText from './tech/TechText.tsx'
 
 const YEAR = new Date().getFullYear()
 
@@ -8,7 +9,9 @@ export default function Footer() {
       <p>
         © {YEAR} {profile.name}
       </p>
-      <p>Hecho con React, TypeScript y Vite</p>
+      <p>
+        <TechText text={profile.builtWith} />
+      </p>
       <a href="#inicio">Volver arriba ↑</a>
     </footer>
   )

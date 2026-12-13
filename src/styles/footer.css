@@ -5,7 +5,7 @@
   justify-content: space-between;
   gap: 12px 32px;
   padding-block: 28px;
-  border-top: var(--border);
+  border-top: var(--border-w) solid var(--line);
   color: var(--muted);
   font-size: 0.9375rem;
 }

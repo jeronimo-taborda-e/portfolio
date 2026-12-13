@@ -8,31 +8,63 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: var(--border);
+  border: var(--border-w) solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: 6px 6px 0 var(--shadow-color);
+  box-shadow: var(--shadow-lg) var(--shadow-color);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease;
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .project:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 9px 9px 0 var(--shadow-color);
+  transform: var(--lift-lg);
+  border-color: rgb(255 255 255 / 0.24);
+  box-shadow: var(--shadow-lg-hover) var(--shadow-color);
 }
 
+/*
+ * Todas las portadas, con captura o con ilustración, miden lo mismo (16:10): así los
+ * cuerpos de las tarjetas vecinas empiezan a la misma altura.
+ */
 .project__cover {
   display: grid;
+  /* Una sola celda con el tamaño exacto del hueco interior, no el del contenido. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
+  aspect-ratio: 16 / 10;
   padding: clamp(20px, 3vw, 32px);
-  border-bottom: var(--border);
+  overflow: hidden;
+  border-bottom: var(--border-w) solid var(--line);
 }
 
+/*
+ * La ilustración ocupa el hueco interior y su viewBox se escala hasta caber entero
+ * (preserveAspectRatio por defecto): queda centrada, sin recortes y con aire alrededor.
+ */
 .project__art {
   width: 100%;
   max-width: 440px;
-  height: auto;
+  height: 100%;
+}
+
+/* Captura del proyecto: llena la portada de borde a borde. */
+.project__cover--image {
+  display: block;
+  padding: 0;
+  background: var(--surface);
+}
+
+.project__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Las capturas de páginas se recortan por abajo: la cabecera siempre queda a la vista. */
+  object-position: top center;
 }
 
 .project__body {
@@ -68,8 +100,8 @@
 .project__links a {
   font: 600 1rem/1.4 var(--font-display);
   text-decoration: underline;
-  text-decoration-color: var(--mint-strong);
-  text-decoration-thickness: 3px;
+  text-decoration-color: var(--cyan);
+  text-decoration-thickness: 2px;
   text-underline-offset: 5px;
 }
 

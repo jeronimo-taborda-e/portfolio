@@ -12,7 +12,7 @@ export default function HeroArt() {
       <rect className="art-paper" x="20" y="24" width="400" height="296" rx="16" />
       <path className="art-none art-stroke" d="M20 64 H420" />
       <circle className="art-ink" cx="44" cy="44" r="6" />
-      <circle className="art-mint art-stroke-thin" cx="62" cy="44" r="6" />
+      <circle className="art-accent art-stroke-thin" cx="62" cy="44" r="6" />
       <circle className="art-none art-stroke-thin" cx="80" cy="44" r="6" />
       <rect className="art-none art-stroke-thin" x="110" y="32" width="200" height="24" rx="12" />
       <text className="art-small art-center" x="210" y="48">
@@ -24,7 +24,7 @@ export default function HeroArt() {
       {CARDS.map((x) => (
         <g key={x}>
           <rect className="art-paper art-stroke-thin" x={x} y="132" width="84" height="100" rx="10" />
-          <rect className="art-mint" x={x + 8} y="140" width="68" height="44" rx="6" />
+          <rect className="art-accent" x={x + 8} y="140" width="68" height="44" rx="6" />
           <rect className="art-ink" x={x + 8} y="194" width="56" height="7" rx="3.5" />
           <rect className="art-soft" x={x + 8} y="208" width="40" height="7" rx="3.5" />
         </g>
@@ -35,8 +35,8 @@ export default function HeroArt() {
       </text>
 
       {/* Respuesta de la API */}
-      <rect className="art-ink" x="240" y="84" width="158" height="136" rx="10" />
-      <text className="art-code art-code--mint" x="254" y="108">
+      <rect className="art-screen" x="240" y="84" width="158" height="136" rx="10" />
+      <text className="art-code art-code--accent" x="254" y="108">
         GET /api/proyectos
       </text>
       <text className="art-code art-code--muted" x="254" y="128">
@@ -63,7 +63,7 @@ export default function HeroArt() {
 
       {/* Terminal */}
       <rect className="art-shadow" x="34" y="366" width="200" height="84" rx="12" />
-      <rect className="art-ink" x="24" y="356" width="200" height="84" rx="12" />
+      <rect className="art-screen" x="24" y="356" width="200" height="84" rx="12" />
       <path className="art-paper" d="M36 356 H212 A12 12 0 0 1 224 368 V378 H24 V368 A12 12 0 0 1 36 356 Z" />
       <path className="art-none art-stroke" d="M24 378 H224" />
       <circle className="art-ink" cx="40" cy="367" r="4" />
@@ -73,7 +73,7 @@ export default function HeroArt() {
       </text>
       <text className="art-code" x="40" y="404">
         <tspan className="art-code--muted">$</tspan>{' '}
-        <tspan className="art-code--mint">npm run dev</tspan>
+        <tspan className="art-code--accent">npm run dev</tspan>
       </text>
       <text className="art-code art-code--muted" x="40" y="426">
         Local: localhost:5173
@@ -85,8 +85,8 @@ export default function HeroArt() {
         <GameWindow />
       </g>
 
-      <Sticker x={388} y={30} angle={7} width={140} label="React · Angular" tone="art-mint-strong" />
-      <Sticker x={458} y={236} angle={-6} width={140} label="Python · Pygame" tone="art-paper" />
+      <Sticker x={388} y={30} angle={7} width={140} label="React · Angular" variant="accent" />
+      <Sticker x={458} y={236} angle={-6} width={140} label="Python · Pygame" variant="paper" />
     </svg>
   )
 }

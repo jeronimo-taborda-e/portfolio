@@ -1,9 +1,12 @@
+/* Menú de vidrio */
 .nav {
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: var(--border);
-  background: var(--bg);
+  border-bottom: var(--border-w) solid var(--line);
+  background: rgb(8 8 26 / 0.62);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
 }
 
 .nav__inner {
@@ -28,12 +31,13 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border: var(--border);
-  border-radius: 12px;
-  background: var(--mint);
-  box-shadow: 3px 3px 0 var(--shadow-color);
-  color: var(--black);
+  border: var(--border-w) solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--gradient);
+  box-shadow: var(--shadow-xs) var(--shadow-color);
+  color: var(--on-accent);
   font-size: 0.95rem;
+  font-weight: 700;
 }
 
 .nav__links {
@@ -44,9 +48,9 @@
 .nav__links a {
   display: block;
   padding: 9px 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--muted);
-  font: 500 0.975rem/1.2 var(--font-display);
+  font: 500 0.975rem/1.2 var(--font-ui);
   text-decoration: none;
   transition:
     color 0.15s,
@@ -58,8 +62,8 @@
 }
 
 .nav__links a[aria-current='true'] {
-  background: var(--mint);
-  color: var(--black);
+  background: rgb(255 255 255 / 0.09);
+  color: var(--ink);
 }
 
 .nav__toggle {
@@ -75,8 +79,8 @@
     width: 46px;
     height: 46px;
     padding: 0 12px;
-    border: var(--border);
-    border-radius: 12px;
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius-sm);
     background: var(--surface);
     cursor: pointer;
   }
@@ -103,17 +107,18 @@
     transform: translateY(-7px) rotate(-45deg);
   }
 
+  /* El menú desplegable va opaco: un desenfoque dentro de otro no se ve. */
   .nav__links {
     position: absolute;
-    top: calc(100% + 2px);
+    top: calc(100% + var(--border-w));
     right: 0;
     left: 0;
     display: none;
     flex-direction: column;
     gap: 4px;
     padding: 12px var(--gutter) 20px;
-    border-bottom: var(--border);
-    background: var(--bg);
+    border-bottom: var(--border-w) solid var(--line);
+    background: #0c0b22;
   }
 
   .nav__links.is-open {

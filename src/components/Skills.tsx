@@ -1,4 +1,5 @@
 import { skills } from '../data/portfolio.ts'
+import TechLabel from './tech/TechLabel.tsx'
 
 export default function Skills() {
   return (
@@ -11,7 +12,7 @@ export default function Skills() {
             <ul className="skills__list">
               {group.items.map((item) => (
                 <li key={item} className="skills__item">
-                  {item}
+                  <TechLabel name={item} />
                 </li>
               ))}
             </ul>

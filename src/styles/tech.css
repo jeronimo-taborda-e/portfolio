@@ -1,0 +1,127 @@
+/*
+ * Logos de herramientas (src/components/tech/). Los trazados vienen de Simple Icons y el
+ * color de cada marca se aplica aquí, por clase. Para que todos se lean sobre el fondo
+ * oscuro, las marcas casi negras usan --ink y las demasiado oscuras se aclaran con
+ * color-mix (contraste mínimo de 3:1 también sobre el fondo de las etiquetas al pasar el
+ * puntero).
+ */
+.tech-logo {
+  display: inline-block;
+  width: var(--tech-size, 1em);
+  height: var(--tech-size, 1em);
+  /* Centra el logo en la altura de las mayúsculas del texto que lo acompaña. */
+  vertical-align: calc(0.36em - var(--tech-size, 1em) / 2);
+  fill: currentColor;
+}
+
+/* Logo + nombre: nunca se separan en un salto de línea. */
+.tech-label {
+  white-space: nowrap;
+}
+
+.tech-label > .tech-logo {
+  margin-inline-end: var(--tech-gap, 0.3em);
+}
+
+/* En etiquetas y botones el logo es algo mayor y tiene más aire. */
+.chip,
+.btn {
+  --tech-size: 1.15em;
+  --tech-gap: 0.45em;
+}
+
+.skills__item {
+  --tech-size: 1.1em;
+  --tech-gap: 0.5em;
+}
+
+/* Glifo genérico: herramientas sin logo oficial. */
+.tech-logo--generic {
+  color: var(--muted);
+}
+
+.tech-logo__outline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.tech-logo__dot {
+  fill: currentColor;
+}
+
+/* Colores de marca (los de Simple Icons, salvo los ajustes indicados). */
+.tech-logo--html {
+  color: #e34f26;
+}
+
+/* #663399, aclarado. */
+.tech-logo--css {
+  color: color-mix(in srgb, #663399 75%, #fff);
+}
+
+.tech-logo--javascript {
+  color: #f7df1e;
+}
+
+.tech-logo--typescript {
+  color: #3178c6;
+}
+
+.tech-logo--python {
+  color: #3776ab;
+}
+
+/* Marca negra (#000000). */
+.tech-logo--json {
+  color: var(--ink);
+}
+
+.tech-logo--react {
+  color: #61dafb;
+}
+
+/* Marca casi negra (#0f0f11). */
+.tech-logo--angular {
+  color: var(--ink);
+}
+
+.tech-logo--vite {
+  color: #9135ff;
+}
+
+.tech-logo--flask {
+  color: #3babc3;
+}
+
+/* #1f6b75, aclarado. */
+.tech-logo--openlayers {
+  color: color-mix(in srgb, #1f6b75 85%, #fff);
+}
+
+.tech-logo--postgresql {
+  color: #4169e1;
+}
+
+.tech-logo--firebase {
+  color: #dd2c00;
+}
+
+.tech-logo--docker {
+  color: #6172ff;
+}
+
+.tech-logo--git {
+  color: #f03c2e;
+}
+
+/* Marca casi negra (#181717). */
+.tech-logo--github {
+  color: var(--ink);
+}
+
+/* #0a66c2, aclarado. */
+.tech-logo--linkedin {
+  color: color-mix(in srgb, #0a66c2 85%, #fff);
+}

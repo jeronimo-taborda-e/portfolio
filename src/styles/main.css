@@ -1,4 +1,4 @@
-/* Punto de entrada de los estilos. El orden importa: tokens → base → secciones. */
+/* Punto de entrada de los estilos. El orden importa: fuentes → tokens → base → secciones. */
 @import './fonts.css';
 @import './tokens.css';
 @import './base.css';
@@ -10,5 +10,6 @@
 @import './focus.css';
 @import './skills.css';
 @import './projects.css';
+@import './tech.css';
 @import './contact.css';
 @import './footer.css';

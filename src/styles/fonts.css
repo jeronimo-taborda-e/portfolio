@@ -1,3 +1,3 @@
-/* Fuentes servidas desde el propio sitio (paquetes de Fontsource). */
-@import '@fontsource-variable/space-grotesk';
+/* Fuentes servidas desde el propio sitio (paquetes de Fontsource): Inter para el texto y Sora para los títulos. */
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/sora';
