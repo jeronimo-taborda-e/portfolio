@@ -30,9 +30,66 @@
   --tech-gap: 0.45em;
 }
 
-.skills__item {
-  --tech-size: 1.1em;
-  --tech-gap: 0.5em;
+/*
+ * Baldosas de habilidades: el logo, grande, encima del nombre y los dos centrados. La baldosa
+ * es un contenedor, así que el logo y la letra se miden en cqi contra su ancho: un nombre
+ * largo («TypeScript», «APIs REST») nunca se sale, ni en la baldosa más estrecha.
+ *
+ * Reserva para navegadores sin container queries: medidas que caben en la baldosa más
+ * estrecha. Las variables con cqi van en @supports y no detrás de la reserva: una variable
+ * acepta cualquier valor al leer la hoja, así que la de cqi anularía la reserva.
+ */
+.skills__tile {
+  --tech-size: 2rem;
+  --tech-gap: 8px;
+}
+
+@supports (width: 1cqi) {
+  .skills__tile {
+    --tech-size: clamp(1.75rem, 40cqi, 2.25rem);
+    --tech-gap: clamp(6px, 7cqi, 10px);
+  }
+}
+
+.skills__tile .tech-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--tech-gap);
+  max-width: 100%;
+  /* Reserva sin container queries; el tamaño con cqi, detrás, lo descarta quien no lo entiende. */
+  font: 500 clamp(0.75rem, 0.5rem + 0.5vw, 0.875rem) / 1.2 var(--font-ui);
+  font-size: clamp(0.6875rem, 16cqi, 0.9375rem);
+  letter-spacing: -0.01em;
+  text-align: center;
+  /* Red de seguridad: si aun así no cupiera, un nombre de dos palabras se parte por el espacio. */
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.skills__tile .tech-label > .tech-logo {
+  margin: 0;
+}
+
+/*
+ * En escritorio, las baldosas de la tarjeta destacada son más altas: el logo crece con ellas.
+ * Primero la reserva sin container queries y, en @supports, la medida con cqi.
+ */
+@media (min-width: 1040px) {
+  .skills__card:first-child .skills__tile {
+    --tech-size: 2.5rem;
+  }
+
+  @supports (width: 1cqi) {
+    .skills__card:first-child .skills__tile {
+      --tech-size: clamp(2.25rem, 26cqi, 2.75rem);
+    }
+  }
+}
+
+/* El glifo genérico (sin logo oficial) toma el violeta de los iconos para no verse apagado. */
+.skills__tile .tech-logo--generic {
+  color: var(--icon-ink);
 }
 
 /* Glifo genérico: herramientas sin logo oficial. */

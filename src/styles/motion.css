@@ -1,0 +1,141 @@
+/*
+ * Aparición al hacer scroll (src/components/motion/Reveal.tsx).
+ *
+ * Reveal pone .reveal en el bloque y .reveal--visible cuando entra en pantalla. Con stagger
+ * (.reveal--stagger) no aparece el bloque entero, sino sus hijos directos, uno tras otro.
+ *
+ * Se anima con @keyframes sobre opacity y translate (la propiedad individual), nunca con
+ * transform ni transition: así se suma a los transform/transition de hover de .btn, .project,
+ * las tarjetas de contacto o las baldosas de habilidades, sin pisarlos. El relleno «backwards»
+ * mantiene el estado oculto durante el retraso, sin parpadeos; al terminar, la animación deja
+ * de aplicarse y el elemento queda con sus estilos de siempre.
+ *
+ * Vidrio: un elemento con backdrop-filter (.btn, .project, las tarjetas…) nunca puede estar
+ * dentro de un bloque que se anima con opacity. En Chromium, el antepasado translúcido corta el
+ * desenfoque: el vidrio se ve plano durante la animación y se empaña de golpe al terminar. Así
+ * que lo que se anima es siempre el propio vidrio: o es él el bloque revelado (.project,
+ * .skills__card), o, dentro de un escalonado, su envoltorio lleva .reveal-relay. Un relevo no
+ * se anima: pasa su turno a sus propios hijos, que aparecen a la vez con su mismo retraso.
+ *
+ * Los retrasos salen de variables que se heredan:
+ *   --reveal-start    cuándo empieza el bloque (por defecto, al entrar en pantalla).
+ *   --reveal-step     posición de un hijo en el escalonado: 0, 1, 2… hasta 7.
+ *   --reveal-interval tiempo entre dos hijos seguidos.
+ *   --reveal-lag      espera extra antes del primer hijo.
+ *   --reveal-distance recorrido de abajo arriba.
+ *
+ * Reducir movimiento: todas las reglas que ocultan o animan van dentro de
+ * «prefers-reduced-motion: no-preference». Con «reduce» no se aplica ninguna, así que el
+ * contenido se ve desde el principio y sin animación (base.css solo anula las transiciones).
+ * Tampoco se aplican al imprimir (solo «screen»).
+ */
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-distance, var(--motion-distance));
+  }
+}
+
+/* Posición de cada hijo en un escalonado; del octavo en adelante, el mismo retraso máximo. */
+.reveal--stagger > * {
+  --reveal-step: 0;
+}
+
+.reveal--stagger > :nth-child(2) {
+  --reveal-step: 1;
+}
+
+.reveal--stagger > :nth-child(3) {
+  --reveal-step: 2;
+}
+
+.reveal--stagger > :nth-child(4) {
+  --reveal-step: 3;
+}
+
+.reveal--stagger > :nth-child(5) {
+  --reveal-step: 4;
+}
+
+.reveal--stagger > :nth-child(6) {
+  --reveal-step: 5;
+}
+
+.reveal--stagger > :nth-child(7) {
+  --reveal-step: 6;
+}
+
+.reveal--stagger > :nth-child(n + 8) {
+  --reveal-step: 7;
+}
+
+/* Un bloque que sigue a otro bloque revelado (el contenido tras su título) arranca un poco después. */
+.reveal + .reveal {
+  --reveal-start: var(--motion-follow);
+}
+
+/*
+ * Escalonado dentro de otro bloque revelado (las baldosas de una tarjeta): hereda el comienzo
+ * de su bloque, espera un paso y es más sutil, con pasos más cortos y menos recorrido.
+ */
+.reveal .reveal--stagger {
+  --reveal-lag: var(--motion-stagger);
+  --reveal-interval: var(--motion-stagger-soft);
+  --reveal-distance: var(--motion-distance-soft);
+}
+
+/*
+ * Coreografía por sección.
+ * Habilidades y proyectos: cada tarjeta se revela por su cuenta, porque en el celular no caben
+ * todas en pantalla y las últimas se animarían fuera de la vista. Arrancan después del título
+ * y, cuando comparten pantalla en tableta y escritorio, una detrás de otra.
+ */
+.skills > .reveal,
+.projects > .reveal {
+  --reveal-start: var(--motion-follow);
+}
+
+@media (min-width: 640px) {
+  .skills > .reveal:nth-child(2) {
+    --reveal-start: calc(var(--motion-follow) + var(--motion-stagger));
+  }
+
+  .skills > .reveal:nth-child(n + 3) {
+    --reveal-start: calc(var(--motion-follow) + var(--motion-stagger) * 2);
+  }
+}
+
+/* Proyectos a dos columnas: la tarjeta de la derecha llega un poco después que su vecina. */
+@media (min-width: 860px) {
+  .projects > .reveal:nth-child(even) {
+    --reveal-start: calc(var(--motion-follow) + var(--motion-stagger) * 1.5);
+  }
+}
+
+/* En un escalonado aparece cada hijo directo o, si es un relevo, cada hijo del relevo. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Oculto hasta que entra en pantalla. */
+  .reveal:not(.reveal--stagger, .reveal--visible),
+  .reveal--stagger:not(.reveal--visible) > :not(.reveal-relay),
+  .reveal--stagger:not(.reveal--visible) > .reveal-relay > * {
+    opacity: 0;
+  }
+
+  .reveal--visible:not(.reveal--stagger),
+  .reveal--visible.reveal--stagger > :not(.reveal-relay),
+  .reveal--visible.reveal--stagger > .reveal-relay > * {
+    animation: reveal-rise var(--motion-duration) var(--motion-ease) backwards;
+  }
+
+  .reveal--visible:not(.reveal--stagger) {
+    animation-delay: var(--reveal-start, 0ms);
+  }
+
+  .reveal--visible.reveal--stagger > :not(.reveal-relay),
+  .reveal--visible.reveal--stagger > .reveal-relay > * {
+    animation-delay: calc(
+      var(--reveal-start, 0ms) + var(--reveal-lag, 0ms) +
+        var(--reveal-step) * var(--reveal-interval, var(--motion-stagger))
+    );
+  }
+}

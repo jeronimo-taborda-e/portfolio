@@ -30,6 +30,8 @@ export interface FocusArea {
 export interface SkillGroup {
   category: string
   items: TechName[]
+  /** Frase corta bajo el nombre de la categoría. Las herramientas que nombra llevan su logo. */
+  description?: string
 }
 
 export type ProjectCover = 'seismic' | 'graph' | 'rag' | 'map'

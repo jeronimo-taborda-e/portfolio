@@ -48,14 +48,17 @@ export const focusAreas: FocusArea[] = [
 export const skills: SkillGroup[] = [
   {
     category: 'Frontend',
+    description: 'Interfaces por componentes, tipadas y adaptables a cualquier pantalla.',
     items: ['React', 'Angular', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
   },
   {
     category: 'Integración',
+    description: 'Conectar la interfaz con servidores para consultar, enviar y mostrar datos.',
     items: ['APIs REST', 'HTTP', 'JSON'],
   },
   {
     category: 'Otros',
+    description: 'Lógica en Python, un videojuego con Pygame y control de versiones con Git.',
     items: ['Python', 'Pygame', 'Git'],
   },
 ]

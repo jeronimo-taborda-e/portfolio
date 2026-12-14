@@ -1,50 +1,277 @@
-.skills__row {
+/*
+ * «Herramientas con las que trabajo»: composición bento, una tarjeta de vidrio por categoría.
+ *   Celular: una columna.
+ *   Tableta (≥640px): dos columnas; la primera tarjeta, y la que quede sola al final, a lo ancho.
+ *   Escritorio (≥1040px): la primera a la izquierda, a toda la altura; las demás, apiladas a la derecha.
+ * Todo se decide por posición (:first-child, :nth-last-child…), así que sirve para 2, 3 o 4 grupos.
+ */
+.skills {
   display: grid;
-  gap: 18px;
-  padding-block: 28px;
-  border-top: var(--border-w) solid var(--line);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 1.8vw, 20px);
 }
 
-.skills__row:last-child {
-  border-bottom: var(--border-w) solid var(--line);
-}
-
-.skills__row h3 {
-  font-size: 1.375rem;
-}
-
-.skills__list {
+/*
+ * Tarjeta de vidrio con un brillo violeta y cian muy suave en una esquina. Es un contenedor
+ * (container-type): las baldosas se miden contra su ancho.
+ */
+.skills__card {
+  --card-pad: clamp(18px, 10px + 2.5vw, 32px);
+  --glow-at: 100% 0%;
+  container-type: inline-size;
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-direction: column;
+  gap: clamp(16px, 2vw, 22px);
+  padding: var(--card-pad);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(75% 65% at var(--glow-at), rgb(164 139 255 / 0.16), transparent 70%),
+    radial-gradient(40% 40% at var(--glow-at), rgb(94 231 245 / 0.09), transparent 70%),
+    var(--surface);
+  box-shadow: var(--shadow-lg) var(--shadow-color);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
-.skills__item {
-  padding: 10px 20px;
+/* Cabecera: número y contador arriba, nombre de la categoría debajo. */
+.skills__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'index count'
+    'name name';
+  align-items: center;
+  gap: 14px 12px;
+}
+
+/* Número de orden con el degradado y una línea de acento. */
+.skills__index {
+  grid-area: index;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font: 600 0.8125rem/1 var(--font-display);
+  letter-spacing: 0.14em;
+}
+
+.skills__index::after {
+  content: '';
+  width: 28px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--gradient);
+}
+
+.skills__count {
+  grid-area: count;
+  padding: 5px 11px;
   border: var(--border-w) solid var(--line);
   border-radius: var(--radius-pill);
-  background: var(--surface);
-  font: 500 clamp(1rem, 1.6vw, 1.25rem)/1.2 var(--font-ui);
+  background: rgb(255 255 255 / 0.04);
+  color: var(--muted);
+  font: 500 0.75rem/1.2 var(--font-ui);
+  white-space: nowrap;
+}
+
+.skills__name {
+  grid-area: name;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+}
+
+.skills__desc {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/*
+ * Rejilla de baldosas. El mínimo de cada columna es un 30 % del ancho de la tarjeta (cqi), con
+ * topes: caben tres por fila desde unos 230px de tarjeta, y más solo si la tarjeta es muy ancha.
+ *
+ * Reserva para navegadores sin container queries: un 30 % de la propia rejilla, que aquí mide lo
+ * mismo que la tarjeta por dentro (en una pista de la rejilla, el porcentaje se calcula sobre
+ * ella). La versión con cqi va en @supports y no detrás de la reserva: una variable acepta
+ * cualquier valor al leer la hoja, así que la de cqi anularía la reserva aunque no se entienda.
+ */
+.skills__tiles {
+  --tile-gap: clamp(8px, 1.2vw, 12px);
+  --tile-min: clamp(4.25rem, 30%, 10rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--tile-min), 1fr));
+  gap: var(--tile-gap);
+  margin-top: auto;
+}
+
+@supports (width: 1cqi) {
+  .skills__tiles {
+    --tile-min: clamp(4.25rem, 30cqi, 10rem);
+  }
+}
+
+/*
+ * Baldosa de vidrio sutil: logo arriba y nombre debajo (ver tech.css). También es un
+ * contenedor, para que el logo y el nombre se ajusten a su ancho y nunca se salgan.
+ */
+.skills__tile {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 6 / 5;
+  padding: 12px 4px;
+  border: var(--border-w) solid rgb(255 255 255 / 0.08);
+  border-radius: var(--radius-sm);
+  background-color: rgb(255 255 255 / 0.025);
+  background-image: linear-gradient(160deg, rgb(255 255 255 / 0.05), transparent 65%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
   transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.skills__item:hover {
-  transform: var(--lift);
-  border-color: rgb(164 139 255 / 0.6);
-  background: rgb(164 139 255 / 0.16);
-  box-shadow: var(--shadow-sm) var(--shadow-color);
-  color: var(--ink);
+.skills__tile .tech-logo {
+  transition: scale 0.2s ease;
 }
 
-@media (min-width: 860px) {
-  .skills__row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
-    align-items: center;
-    padding-block: 34px;
+/* Al pasar el puntero: se eleva, se tiñe de violeta y el logo crece un poco. */
+@media (hover: hover) {
+  .skills__tile:hover {
+    transform: var(--lift);
+    border-color: color-mix(in srgb, var(--violet) 55%, transparent);
+    background-color: color-mix(in srgb, var(--violet) 14%, transparent);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
+      0 14px 30px -18px color-mix(in srgb, var(--violet) 75%, transparent);
+  }
+
+  .skills__tile:hover .tech-logo {
+    scale: 1.12;
+  }
+}
+
+/* Tarjeta destacada (la primera): título y descripción con más presencia. */
+.skills__card:first-child {
+  --glow-at: 0% 0%;
+}
+
+.skills__card:first-child .skills__name {
+  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+}
+
+.skills__card:first-child .skills__desc {
+  font-size: clamp(0.9375rem, 0.9rem + 0.25vw, 1.0625rem);
+}
+
+@media (min-width: 640px) {
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/*
+ * Tableta: las tarjetas a lo ancho (la primera y la que quede sola en la última fila) ponen el
+ * texto a la izquierda y las baldosas a la derecha, para no estirar las baldosas.
+ */
+@media (min-width: 640px) and (max-width: 1039.98px) {
+  .skills__card:is(:first-child, :nth-child(even):last-child) {
+    --cols-gap: clamp(20px, 3vw, 32px);
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--cols-gap);
+  }
+
+  /* La descripción, abajo: el texto ocupa la misma altura que las baldosas. */
+  .skills__card:is(:first-child, :nth-child(even):last-child) .skills__desc {
+    align-self: end;
+  }
+
+  .skills__card:is(:first-child, :nth-child(even):last-child) .skills__tiles {
+    /*
+     * Las baldosas solo tienen el 55 % del ancho: su mínimo, en proporción. Reserva sin
+     * container queries: un 28 % de la rejilla, que es lo que mide el 15 % de la tarjeta.
+     */
+    --tile-min: clamp(4.25rem, 28%, 10rem);
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    margin-top: 0;
+  }
+
+  @supports (width: 1cqi) {
+    .skills__card:is(:first-child, :nth-child(even):last-child) .skills__tiles {
+      --tile-min: clamp(4.25rem, 15cqi, 10rem);
+    }
+  }
+}
+
+/* Escritorio: la primera tarjeta ocupa tantas filas como tarjetas quedan a su derecha. */
+@media (min-width: 1040px) {
+  .skills {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+
+  .skills__card:not(:first-child) {
+    grid-column: 2;
+  }
+
+  .skills__card:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .skills__card:first-child:nth-last-child(3) {
+    grid-row: span 2;
+  }
+
+  .skills__card:first-child:nth-last-child(4) {
+    grid-row: span 3;
+  }
+
+  .skills__card:first-child:nth-last-child(n + 5) {
+    grid-row: span 4;
+  }
+
+  /*
+   * La destacada mide lo que la columna de la derecha: sus baldosas crecen hasta llenar ese
+   * alto, en vez de dejar un hueco vacío bajo la descripción.
+   */
+  .skills__card:first-child .skills__tiles {
+    flex-grow: 1;
+  }
+
+  /* Estirada en los dos ejes: la proporción 6:5 ya no fija el ancho, solo el alto mínimo. */
+  .skills__card:first-child .skills__tile {
+    place-self: stretch;
+  }
+
+  /*
+   * Con cuatro grupos o más, la destacada abarca tres filas o más y sus baldosas se estirarían
+   * hasta quedar altísimas y vacías: cada fila tiene un tope y el sobrante queda encima, así que
+   * las baldosas siguen abajo, a ras de las de la última tarjeta de la derecha. Con tres grupos
+   * no se aplica: ahí las baldosas (de 194 a 232px de alto) rellenan bien la tarjeta.
+   */
+  .skills__card:first-child:nth-last-child(n + 4) .skills__tiles {
+    grid-auto-rows: minmax(auto, 12rem);
+    align-content: end;
+  }
+}
+
+/* Sin desplazamientos: las baldosas solo cambian de color. */
+@media (prefers-reduced-motion: reduce) {
+  .skills__tile:hover {
+    transform: none;
+  }
+
+  .skills__tile:hover .tech-logo {
+    scale: none;
   }
 }

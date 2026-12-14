@@ -1,4 +1,5 @@
 import { projects } from '../data/portfolio.ts'
+import Reveal from './motion/Reveal.tsx'
 import ProjectMedia from './ProjectMedia.tsx'
 import TechLabel from './tech/TechLabel.tsx'
 import TechText from './tech/TechText.tsx'
@@ -6,10 +7,13 @@ import TechText from './tech/TechText.tsx'
 export default function Projects() {
   return (
     <section id="proyectos" className="band edge">
-      <h2 className="section-title">Proyectos</h2>
+      <Reveal as="header">
+        <h2 className="section-title">Proyectos</h2>
+      </Reveal>
+      {/* Cada tarjeta se revela por su cuenta: la lista es más alta que la pantalla. */}
       <ul className="projects">
         {projects.map((project) => (
-          <li key={project.title} className="project">
+          <Reveal as="li" key={project.title} className="project">
             <ProjectMedia
               title={project.title}
               cover={project.cover}
@@ -47,7 +51,7 @@ export default function Projects() {
                 </div>
               )}
             </div>
-          </li>
+          </Reveal>
         ))}
       </ul>
     </section>

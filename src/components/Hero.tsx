@@ -1,11 +1,12 @@
 import { profile } from '../data/portfolio.ts'
 import HeroArt from './art/HeroArt.tsx'
+import Reveal from './motion/Reveal.tsx'
 import TechText from './tech/TechText.tsx'
 
 export default function Hero() {
   return (
     <section id="inicio" className="hero">
-      <div className="hero__text">
+      <Reveal className="hero__text" stagger>
         <p className="hero__badge">
           <span className="hero__badge-dot" aria-hidden="true" />
           {profile.role}
@@ -14,7 +15,8 @@ export default function Hero() {
         <p className="hero__lead">
           <TechText text={profile.summary} />
         </p>
-        <div className="hero__actions">
+        {/* Relevo: aparecen los botones (vidrio), no su contenedor. */}
+        <div className="hero__actions reveal-relay">
           <a className="btn btn--primary" href="#proyectos">
             Ver proyectos
           </a>
@@ -22,11 +24,11 @@ export default function Hero() {
             Contacto
           </a>
         </div>
-      </div>
+      </Reveal>
 
-      <div className="hero__field field">
+      <Reveal className="hero__field field">
         <HeroArt />
-      </div>
+      </Reveal>
     </section>
   )
 }

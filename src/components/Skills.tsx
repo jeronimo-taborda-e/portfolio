@@ -1,22 +1,19 @@
 import { skills } from '../data/portfolio.ts'
-import TechLabel from './tech/TechLabel.tsx'
+import Reveal from './motion/Reveal.tsx'
+import SkillCard from './skills/SkillCard.tsx'
+import { formatOrder } from './skills/formatSkill.ts'
 
 export default function Skills() {
   return (
-    <section id="habilidades" className="band edge">
-      <h2 className="section-title">Herramientas con las que trabajo</h2>
+    <section id="habilidades" className="band edge" aria-labelledby="skills-title">
+      <Reveal as="header">
+        <h2 id="skills-title" className="section-title">
+          Herramientas con las que trabajo
+        </h2>
+      </Reveal>
       <div className="skills">
-        {skills.map((group) => (
-          <div key={group.category} className="skills__row">
-            <h3>{group.category}</h3>
-            <ul className="skills__list">
-              {group.items.map((item) => (
-                <li key={item} className="skills__item">
-                  <TechLabel name={item} />
-                </li>
-              ))}
-            </ul>
-          </div>
+        {skills.map((group, index) => (
+          <SkillCard key={group.category} {...group} order={formatOrder(index)} />
         ))}
       </div>
     </section>
