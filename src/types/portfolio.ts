@@ -15,7 +15,7 @@ export interface Profile {
   photo?: string
   /** Texto alternativo de la foto. Por defecto, el de `AboutSection.defaultPhotoAlt` con `name`. */
   photoAlt?: string
-  role: string
+  role?: string
   summary: string
   about: string[]
   email: string

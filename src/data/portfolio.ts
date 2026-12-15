@@ -23,7 +23,6 @@ export const profile: Profile = {
   // `aboutSection.defaultPhotoAlt`). Si el archivo no existe, se muestra un monograma con las
   // iniciales.
   photo: 'photo.jpeg',
-  role: 'Estudiante de Ingeniería de Sistemas y Computación',
   summary:
     'Construyo aplicaciones web con React y Angular y las conecto con datos reales a través de APIs REST. También desarrollé un videojuego con Python y Pygame.',
   about: [
@@ -74,8 +73,9 @@ export const skills: SkillGroup[] = [
   },
   {
     category: 'Otros',
-    description: 'Lógica en Python, un videojuego con Pygame y control de versiones con Git.',
-    items: ['Python', 'Pygame', 'Git'],
+    description:
+      'Lógica en Python, un videojuego con Pygame, bases de datos en PostgreSQL y control de versiones con Git.',
+    items: ['Python', 'Pygame', 'PostgreSQL', 'Git'],
   },
 ]
 

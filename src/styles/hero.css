@@ -65,9 +65,13 @@
   border-radius: var(--radius);
 }
 
+/*
+ * Ilustración (viewBox 360 × 400, casi cuadrada): llena el ancho en el celular y tiene un tope
+ * para no crecer de más en la tableta, donde el campo va a lo ancho.
+ */
 .hero__art {
   width: 100%;
-  max-width: 620px;
+  max-width: 440px;
   height: auto;
 }
 

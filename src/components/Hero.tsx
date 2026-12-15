@@ -7,10 +7,7 @@ export default function Hero() {
   return (
     <section id={heroSection.id} className="hero">
       <Reveal className="hero__text" stagger from="left">
-        <p className="hero__badge">
-          <span className="hero__badge-dot" aria-hidden="true" />
-          {profile.role}
-        </p>
+        
         <h1>{profile.name}</h1>
         <p className="hero__lead">
           <TechText text={profile.summary} />

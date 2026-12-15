@@ -10,7 +10,7 @@
   fill: var(--art-ink);
 }
 
-/* Pantallas oscuras: respuesta de la API, terminal y ventana del juego. */
+/* Pantallas oscuras de las portadas: código, mapa, sismógrafo y juego. */
 .art-screen {
   fill: var(--art-screen);
 }
@@ -27,7 +27,7 @@
   fill: var(--art-accent-strong);
 }
 
-/* Estrellas y personaje sobre las pantallas. */
+/* Píxeles claros: el tanque de war-graph y el personaje del inicio. */
 .art-sprite {
   fill: var(--art-sprite);
 }
@@ -74,20 +74,9 @@
   fill: var(--art-code-accent);
 }
 
-.art-code--muted {
-  fill: var(--art-code-muted);
-}
-
 .art-button {
   fill: var(--art-on-ink);
   font: 700 13px var(--font-display);
-}
-
-.art-cursor {
-  fill: var(--art-ink);
-  stroke: var(--art-paper);
-  stroke-width: 2;
-  stroke-linejoin: round;
 }
 
 /*
@@ -160,4 +149,242 @@
 
 .art-sticker--paper .art-sticker__label {
   fill: var(--art-sticker-alt-ink);
+}
+
+/*
+ * Ilustración del inicio (src/components/art/HeroArt.tsx): una interfaz, una API REST y una base
+ * de datos de vidrio, unidas por conectores con el degradado por los que viajan los datos.
+ *
+ * Dentro de ella, los contornos y la barra de ventana (WindowBar) son de vidrio: los tokens de
+ * línea pasan a un blanco translúcido y más fino. Los degradados se definen en
+ * src/components/art/hero/HeroArtDefs.tsx y aquí se usan por su id (hero-art-*); el color que va
+ * detrás de cada url() es la reserva si el degradado no se encuentra.
+ */
+.hero__art {
+  --art-stroke: rgb(255 255 255 / 0.18);
+  --art-stroke-w: 1.25;
+  --art-stroke-thin-w: 1;
+  --art-accent: color-mix(in srgb, var(--violet) 55%, transparent);
+  /* Una vuelta completa: la petición baja, la base de datos responde y la respuesta sube. */
+  --art-flow-cycle: 7s;
+}
+
+.art-stop--violet {
+  stop-color: var(--violet);
+}
+
+.art-stop--cyan {
+  stop-color: var(--cyan);
+}
+
+.art-stop--glass-top {
+  stop-color: #fff;
+  stop-opacity: 0.11;
+}
+
+.art-stop--glass-bottom {
+  stop-color: #fff;
+  stop-opacity: 0.03;
+}
+
+/* Vidrio: el mismo blanco translúcido de las tarjetas de la página, más claro arriba. */
+.art-glass {
+  fill: url(#hero-art-glass) rgb(255 255 255 / 0.06);
+}
+
+/* Bloques de la interfaz: barras de texto y baldosas de componentes. */
+.art-bar {
+  fill: var(--art-ink);
+  fill-opacity: 0.8;
+}
+
+.art-bar--faint {
+  fill-opacity: 0.22;
+}
+
+.art-tile {
+  fill: rgb(255 255 255 / 0.045);
+  stroke: rgb(255 255 255 / 0.1);
+  stroke-width: 1;
+}
+
+/* Logo del registro (ArtLogo): el TechLogo de dentro llena su viewport, sea cual sea el tamaño. */
+.art-logo {
+  --tech-size: 100%;
+}
+
+/* Cápsula de la API: verbo con el degradado de la página, ruta y código de la respuesta. */
+.art-method {
+  fill: url(#hero-art-accent) var(--violet);
+}
+
+.art-method__label {
+  fill: var(--art-on-ink);
+  font: 700 12.5px var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.art-path {
+  fill: var(--art-code);
+  font: 500 13.5px var(--font-mono);
+}
+
+.art-status {
+  fill: color-mix(in srgb, var(--cyan) 12%, transparent);
+  stroke: color-mix(in srgb, var(--cyan) 55%, transparent);
+  stroke-width: 1;
+}
+
+.art-status__label {
+  fill: var(--cyan);
+  font: 700 12.5px var(--font-mono);
+}
+
+/* Tapa de la base de datos, algo más clara que el cuerpo y teñida de cian. */
+.art-db-cap {
+  fill: color-mix(in srgb, var(--cyan) 9%, rgb(255 255 255 / 0.06));
+}
+
+/*
+ * Baldosa del logo de la base de datos: opaca, para tapar las separaciones de los discos, y con el
+ * mismo filo que las baldosas de la interfaz. Muy oscura: el azul de PostgreSQL es poco luminoso.
+ */
+.art-label {
+  fill: color-mix(in srgb, var(--art-screen) 95%, #fff);
+  stroke: rgb(255 255 255 / 0.14);
+  stroke-width: 1;
+}
+
+/* Conectores: el degradado del recorrido y un puerto en cada extremo. */
+.art-link__track {
+  fill: none;
+  stroke: url(#hero-art-flow) var(--violet);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art-link__port {
+  fill: var(--art-screen);
+  stroke: url(#hero-art-flow) var(--violet);
+  stroke-width: 2;
+}
+
+/*
+ * Pulsos de datos: un guion corto sobre el conector (pathLength 100). El hueco del patrón (195)
+ * es mayor que el recorrido, así que solo se ve un guion. Sin animación no se ven.
+ */
+.art-link__pulse {
+  fill: none;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 195;
+  visibility: hidden;
+}
+
+.art-link__pulse--request {
+  stroke: var(--cyan);
+}
+
+.art-link__pulse--response {
+  stroke: var(--pink);
+}
+
+/* Destello de una pieza cuando le llegan los datos. Sin animación no se ve. */
+.art-flash {
+  fill: none;
+  stroke-width: 1.5;
+  opacity: 0;
+}
+
+.art-flash--database {
+  stroke: var(--cyan);
+}
+
+.art-flash--interface {
+  stroke: var(--pink);
+}
+
+/*
+ * Recorrido de los datos en cada vuelta (--art-flow-cycle), con cada pulso un 20 % de la vuelta:
+ *   0 %   la petición (cian) baja de la interfaz a la API;
+ *   20 %  sigue de la API a la base de datos, que destella al 40 %;
+ *   50 %  la respuesta (rosa) sube de la base de datos a la API;
+ *   70 %  sigue de la API a la interfaz, cuyos componentes destellan al 90 %.
+ * Solo se animan elementos de dentro del SVG (stroke-dashoffset y opacity), nunca el campo
+ * (.hero__field), que anima su aparición con Reveal. Nada de filter ni blur. Con «reducir
+ * movimiento» no se aplica nada: quedan los conectores quietos.
+ */
+@keyframes art-pulse-request {
+  0% {
+    stroke-dashoffset: 5;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+
+  20%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes art-pulse-response {
+  0% {
+    stroke-dashoffset: -100;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+
+  20%,
+  100% {
+    stroke-dashoffset: 5;
+  }
+}
+
+@keyframes art-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  6% {
+    opacity: 1;
+  }
+
+  24% {
+    opacity: 0;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .art-link__pulse {
+    visibility: visible;
+    animation: art-pulse-request var(--art-flow-cycle) linear infinite both;
+  }
+
+  .art-link__pulse--response {
+    animation-name: art-pulse-response;
+  }
+
+  .art-link--leg-2 .art-link__pulse--request {
+    animation-delay: calc(var(--art-flow-cycle) * 0.2);
+  }
+
+  .art-link--leg-2 .art-link__pulse--response {
+    animation-delay: calc(var(--art-flow-cycle) * 0.5);
+  }
+
+  .art-link--leg-1 .art-link__pulse--response {
+    animation-delay: calc(var(--art-flow-cycle) * 0.7);
+  }
+
+  .art-flash {
+    animation: art-flash var(--art-flow-cycle) linear infinite both;
+  }
+
+  .art-flash--database {
+    animation-delay: calc(var(--art-flow-cycle) * 0.4);
+  }
+
+  .art-flash--interface {
+    animation-delay: calc(var(--art-flow-cycle) * 0.9);
+  }
 }

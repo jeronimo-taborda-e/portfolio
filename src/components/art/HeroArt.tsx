@@ -1,96 +1,57 @@
-import GameWindow from './GameWindow.tsx'
-import Sticker from './Sticker.tsx'
-import WindowBar from './WindowBar.tsx'
+import type { TechName } from '../../data/techRegistry.ts'
+import DatabaseCylinder from './hero/DatabaseCylinder.tsx'
+import DataLink from './hero/DataLink.tsx'
+import HeroArtDefs from './hero/HeroArtDefs.tsx'
+import InterfaceWindow from './hero/InterfaceWindow.tsx'
+import RequestPill from './hero/RequestPill.tsx'
+import PixelSprite from './PixelSprite.tsx'
+import { PLAYER } from './sprites.ts'
 
-const CARDS = [44, 138] as const
+/*
+ * Composición, en unidades del viewBox (360 × 400). En el celular el SVG mide unos 310px de ancho
+ * (escala ≈ 0,86): los textos de 13 unidades quedan por encima de 11px reales.
+ */
+const INTERFACE = { x: 12, y: 26, width: 228, height: 166 } as const
+const API = { x: 94, y: 222, width: 256, height: 44 } as const
+const DATABASE = { x: 36, y: 292, width: 150, height: 104 } as const
 
-/** Ilustración del inicio: navegador con datos de una API, terminal y un juego en Pygame. */
+/** Los conectores entran y salen de la cápsula por la misma vertical: el dato la atraviesa. */
+const SPINE_X = 300
+
+const INTERFACE_TOOLS: readonly TechName[] = ['React', 'Angular']
+const DATABASE_TOOL: TechName = 'PostgreSQL'
+
+/**
+ * Ilustración del inicio: una interfaz hecha con React y Angular pide datos a una API REST, que
+ * los lee de PostgreSQL. Por los conectores viajan los pulsos de la petición y de la respuesta.
+ */
 export default function HeroArt() {
   return (
-    <svg className="hero__art" viewBox="0 0 540 470" aria-hidden="true" focusable="false">
-      {/* Navegador */}
-      <rect className="art-shadow" x="32" y="36" width="400" height="296" rx="16" />
-      <rect className="art-paper" x="20" y="24" width="400" height="296" rx="16" />
-      <WindowBar
-        x={20}
-        y={24}
-        width={400}
-        height={296}
-        radius={16}
-        barHeight={40}
-        buttonRadius={6}
-        buttonInset={24}
-        paperBody
-        address={{ text: 'localhost:5173', x: 110, width: 200, height: 24 }}
-      >
-        <rect className="art-ink" x="44" y="86" width="130" height="14" rx="7" />
-        <rect className="art-soft" x="44" y="108" width="170" height="8" rx="4" />
-        {CARDS.map((x) => (
-          <g key={x}>
-            <rect className="art-paper art-stroke-thin" x={x} y="132" width="84" height="100" rx="10" />
-            <rect className="art-accent" x={x + 8} y="140" width="68" height="44" rx="6" />
-            <rect className="art-ink" x={x + 8} y="194" width="56" height="7" rx="3.5" />
-            <rect className="art-soft" x={x + 8} y="208" width="40" height="7" rx="3.5" />
-          </g>
-        ))}
-        <rect className="art-ink" x="44" y="248" width="100" height="32" rx="16" />
-        <text className="art-button art-center" x="94" y="269">
-          Cargar
-        </text>
+    <svg className="hero__art" viewBox="0 0 360 400" aria-hidden="true" focusable="false">
+      <HeroArtDefs flowTop={INTERFACE.y + 40} flowBottom={DATABASE.y + 60} />
 
-        {/* Respuesta de la API */}
-        <rect className="art-screen" x="240" y="84" width="158" height="136" rx="10" />
-        <text className="art-code art-code--accent" x="254" y="108">
-          GET /api/proyectos
-        </text>
-        <text className="art-code art-code--muted" x="254" y="128">
-          200 OK
-        </text>
-        <text className="art-code" x="254" y="152">
-          {'{'}
-        </text>
-        <text className="art-code" x="268" y="170">
-          "id": 1,
-        </text>
-        <text className="art-code" x="268" y="188">
-          "stack": "react"
-        </text>
-        <text className="art-code" x="254" y="206">
-          {'}'}
-        </text>
-      </WindowBar>
-
-      <path
-        className="art-cursor"
-        d="M128 262 v30 l7.5 -7 l6.5 13.5 l6 -2.8 l-6.3 -13.2 h10.3 Z"
+      <DataLink
+        from={[INTERFACE.x + INTERFACE.width, INTERFACE.y + 52]}
+        to={[SPINE_X, API.y]}
+        bend="horizontal"
+        leg={1}
+      />
+      <DataLink
+        from={[SPINE_X, API.y + API.height]}
+        to={[DATABASE.x + DATABASE.width, DATABASE.y + 52]}
+        bend="vertical"
+        leg={2}
       />
 
-      {/* Terminal */}
-      <rect className="art-shadow" x="34" y="366" width="200" height="84" rx="12" />
-      <rect className="art-screen" x="24" y="356" width="200" height="84" rx="12" />
-      <path className="art-paper" d="M36 356 H212 A12 12 0 0 1 224 368 V378 H24 V368 A12 12 0 0 1 36 356 Z" />
-      <path className="art-none art-stroke" d="M24 378 H224" />
-      <circle className="art-ink" cx="40" cy="367" r="4" />
-      <circle className="art-none art-stroke-thin" cx="54" cy="367" r="4" />
-      <text className="art-small art-center" x="124" y="371">
-        terminal
-      </text>
-      <text className="art-code" x="40" y="404">
-        <tspan className="art-code--muted">$</tspan>{' '}
-        <tspan className="art-code--accent">npm run dev</tspan>
-      </text>
-      <text className="art-code art-code--muted" x="40" y="426">
-        Local: localhost:5173
-      </text>
-      <rect className="art-none art-stroke" x="24" y="356" width="200" height="84" rx="12" />
+      <InterfaceWindow {...INTERFACE} tools={INTERFACE_TOOLS} />
+      <RequestPill {...API} method="GET" path="/api/proyectos" status="200" />
+      <DatabaseCylinder {...DATABASE} tool={DATABASE_TOOL} />
 
-      {/* Juego */}
-      <g transform="translate(250 236)">
-        <GameWindow />
-      </g>
-
-      <Sticker x={388} y={30} angle={7} width={140} label="React · Angular" variant="accent" />
-      <Sticker x={458} y={236} angle={-6} width={140} label="Python · Pygame" variant="paper" />
+      {/*
+        Guiño al videojuego: el personaje de Pygame, de pie sobre la ventana. Quieto a propósito: sus
+        píxeles van con crispEdges y, al moverse por fracciones de píxel, se deformarían.
+      */}
+      <PixelSprite map={PLAYER} x={190} y={INTERFACE.y - 22.5} size={2.5} className="art-sprite" />
     </svg>
   )
 }
