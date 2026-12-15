@@ -1,7 +1,7 @@
 import { skills, skillsSection } from '../data/portfolio.ts'
 import Reveal from './motion/Reveal.tsx'
+import { formatOrder } from './shared/formatOrder.ts'
 import SkillCard from './skills/SkillCard.tsx'
-import { formatOrder } from './skills/formatSkill.ts'
 
 export default function Skills() {
   return (

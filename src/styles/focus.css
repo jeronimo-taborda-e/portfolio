@@ -1,85 +1,240 @@
-/* Franja «Lo que hago»: sus colores salen de los tokens --band-*. */
+/*
+ * Franja «Lo que hago»: una tarjeta de vidrio por área (src/components/focus/FocusCard.tsx).
+ *   Celular: una columna; en cada tarjeta, la loseta y el número arriba, y el texto debajo.
+ *   Tableta (640–1039px): una columna; la loseta pasa a la izquierda del título y del texto.
+ *   Escritorio (≥1040px): tres columnas.
+ * Cada tarjeta tiene un acento (violeta, cian o rosa) que se decide por su posición en la
+ * lista: una cuarta área toma el primero otra vez, sin tocar componentes ni datos.
+ */
 .focus {
   --ink: var(--band-ink);
   --muted: var(--band-muted);
+  /* Elevación de las tarjetas al pasar el puntero: se anula con prefers-reduced-motion (al final). */
+  --focus-shift: var(--lift);
+  --focus-tile: clamp(52px, 46px + 1vw, 60px);
   border-block: var(--border-w) solid var(--band-edge);
-  background: var(--band-bg);
+  /* Luz de la franja: violeta bajo las tarjetas, cian arriba y un toque rosa en la esquina. */
+  background:
+    radial-gradient(55% 60% at 22% 82%, rgb(164 139 255 / 0.1), transparent 72%),
+    radial-gradient(40% 45% at 78% 18%, rgb(94 231 245 / 0.06), transparent 72%),
+    radial-gradient(38% 50% at 96% 100%, rgb(255 143 208 / 0.08), transparent 72%),
+    var(--band-bg);
   color: var(--ink);
 }
 
-/* Tres tarjetas de vidrio. */
 .focus__list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: clamp(14px, 1.8vw, 20px);
 }
 
-.focus__item {
+/* Acento de cada tarjeta: --tone manda (loseta, brillo, número) y --tone-2 cierra los degradados. */
+.focus-card {
+  --tone: var(--violet);
+  --tone-2: var(--cyan);
+}
+
+.focus-card:nth-child(3n + 2) {
+  --tone: var(--cyan);
+  --tone-2: var(--violet);
+}
+
+.focus-card:nth-child(3n) {
+  --tone: var(--pink);
+  --tone-2: var(--violet);
+}
+
+/*
+ * Tarjeta de vidrio: [loseta] [número] arriba, título y texto debajo. Una luz del acento sale
+ * de la esquina de la loseta.
+ */
+.focus-card {
+  --card-pad: clamp(22px, 14px + 2vw, 32px);
+  position: relative;
   display: grid;
-  align-content: start;
-  gap: 16px;
-  padding: 28px;
-  border: var(--border-w) solid var(--band-rule);
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'icon index'
+    'title title'
+    'text text';
+  align-items: center;
+  padding: var(--card-pad);
+  border: var(--border-w) solid var(--line);
   border-radius: var(--radius);
-  background: rgb(255 255 255 / 0.035);
+  background:
+    radial-gradient(80% 65% at 0% 0%, color-mix(in srgb, var(--tone) 15%, transparent), transparent 70%),
+    linear-gradient(160deg, rgb(255 255 255 / 0.04), transparent 45%),
+    var(--surface);
+  box-shadow: var(--shadow-lg) var(--shadow-color);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.focus__item h3 {
-  font-size: 1.375rem;
+/*
+ * Filo con el degradado del acento sobre el borde: encendido en la esquina de la loseta y
+ * apagándose hacia la contraria. Al pasar el puntero se enciende entero.
+ */
+.focus-card::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--border-w) * -1);
+  padding: var(--border-w);
+  border-radius: inherit;
+  background: linear-gradient(
+    150deg,
+    var(--tone),
+    color-mix(in srgb, var(--tone-2) 55%, transparent) 45%,
+    rgb(255 255 255 / 0.08) 85%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
-.focus__item p {
-  max-width: 38ch;
-  color: var(--muted);
+/* Loseta del icono: el degradado del acento, una luz blanca arriba y un brillo de color debajo. */
+.focus-icon {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: var(--focus-tile);
+  aspect-ratio: 1;
+  border-radius: calc(var(--radius-sm) + 2px);
+  background:
+    radial-gradient(90% 70% at 25% 10%, rgb(255 255 255 / 0.38), transparent 65%),
+    linear-gradient(140deg, var(--tone), color-mix(in srgb, var(--tone-2) 65%, var(--tone)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    inset 0 -1px 0 rgb(0 0 0 / 0.12),
+    0 12px 28px -12px color-mix(in srgb, var(--tone) 80%, transparent);
+  color: var(--on-accent);
+  transition: box-shadow 0.25s ease;
 }
 
-.focus__icon {
-  width: 60px;
-  height: 60px;
+.focus-icon__glyph {
+  width: 100%;
+  height: 100%;
 }
 
-.icon-tile {
-  fill: var(--icon-tile);
-  rx: 16px;
-}
-
+/* Glifos (focusGlyphs.tsx): trazo y puntos del color de la loseta (currentColor). */
 .icon-line {
   fill: none;
-  stroke: var(--icon-ink);
-  stroke-width: 2.5;
+  stroke: currentColor;
+  stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .icon-dot {
-  fill: var(--icon-ink);
+  fill: currentColor;
 }
 
 /*
- * Tableta: las tarjetas siguen una debajo de otra, pero el icono pasa a la izquierda
- * del título y del texto para no dejar media tarjeta vacía.
+ * Número de orden con la misma letra que en habilidades, pero del color de su acento y con la
+ * línea delante, que apunta a la loseta. Va en color sólido: un degradado recortado al texto se
+ * extendería también bajo la línea y el número quedaría del segundo color.
+ */
+.focus-card__index {
+  grid-area: index;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: end;
+  color: var(--tone);
+  font: 600 0.8125rem/1 var(--font-display);
+  letter-spacing: 0.14em;
+}
+
+.focus-card__index::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, transparent, var(--tone));
+}
+
+.focus-card__title {
+  grid-area: title;
+  margin-top: clamp(22px, 2.6vw, 30px);
+  font-size: clamp(1.375rem, 1.2rem + 0.55vw, 1.625rem);
+}
+
+.focus-card__text {
+  grid-area: text;
+  align-self: start;
+  max-width: 40ch;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  line-height: 1.65;
+}
+
+/*
+ * Al pasar el puntero, la tarjeta se eleva un poco, el filo se enciende entero y la loseta
+ * brilla más. Las tarjetas no son enlaces: ni cursor de mano ni cambios de fondo.
+ */
+@media (hover: hover) {
+  .focus-card:hover {
+    transform: var(--focus-shift);
+    box-shadow:
+      var(--shadow-lg-hover) var(--shadow-color),
+      0 28px 60px -40px color-mix(in srgb, var(--tone) 70%, transparent);
+  }
+
+  .focus-card:hover::before {
+    opacity: 1;
+  }
+
+  .focus-card:hover .focus-icon {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      inset 0 -1px 0 rgb(0 0 0 / 0.12),
+      0 16px 36px -10px color-mix(in srgb, var(--tone) 95%, transparent);
+  }
+}
+
+/*
+ * Tableta: las tarjetas siguen una debajo de otra, pero la loseta pasa a la izquierda del
+ * título y del texto para no dejar media tarjeta vacía; el número, a la altura del título.
  */
 @media (min-width: 640px) and (max-width: 1039.98px) {
-  .focus__item {
-    grid-template-columns: auto minmax(0, 1fr);
+  .focus-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
     grid-template-areas:
-      'icon title'
-      'icon text';
+      'icon title index'
+      'icon text text';
     align-items: start;
-    gap: 8px 28px;
+    column-gap: clamp(20px, 3vw, 28px);
   }
 
-  .focus__icon {
-    grid-area: icon;
+  /* La loseta, centrada en la altura del título y el texto. */
+  .focus-icon {
+    align-self: center;
   }
 
-  .focus__item h3 {
-    grid-area: title;
+  .focus-card__title {
+    align-self: center;
+    margin-top: 0;
   }
 
-  .focus__item p {
-    grid-area: text;
-    max-width: 60ch;
+  .focus-card__index {
+    align-self: center;
+  }
+
+  .focus-card__text {
+    max-width: 62ch;
+    margin-top: 8px;
   }
 }
 
@@ -87,5 +242,12 @@
 @media (min-width: 1040px) {
   .focus__list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Sin desplazamientos: al pasar el puntero, la tarjeta solo cambia de luz. */
+@media (prefers-reduced-motion: reduce) {
+  .focus {
+    --focus-shift: none;
   }
 }

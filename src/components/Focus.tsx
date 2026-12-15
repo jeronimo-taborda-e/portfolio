@@ -1,7 +1,7 @@
 import { focusAreas, focusSection } from '../data/portfolio.ts'
-import FocusIcon from './art/FocusIcon.tsx'
+import FocusCard from './focus/FocusCard.tsx'
 import Reveal from './motion/Reveal.tsx'
-import TechText from './tech/TechText.tsx'
+import { formatOrder } from './shared/formatOrder.ts'
 
 export default function Focus() {
   return (
@@ -13,14 +13,8 @@ export default function Focus() {
       </Reveal>
       {/* Cada tarjeta se revela por su cuenta: en el celular, la lista es más alta que la pantalla. */}
       <ul className="focus__list">
-        {focusAreas.map((area) => (
-          <Reveal as="li" key={area.title} className="focus__item">
-            <FocusIcon name={area.icon} />
-            <h3>{area.title}</h3>
-            <p>
-              <TechText text={area.description} />
-            </p>
-          </Reveal>
+        {focusAreas.map((area, index) => (
+          <FocusCard key={area.title} {...area} order={formatOrder(index)} />
         ))}
       </ul>
     </section>

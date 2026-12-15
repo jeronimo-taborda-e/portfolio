@@ -178,7 +178,7 @@
  * sigue al scroll. Los títulos, siempre desde la izquierda, donde empieza la lectura.
  *   Inicio: el texto, desde la izquierda; la ilustración, desde la derecha.
  *   Sobre mí: título y retrato, desde la izquierda; el texto, desde la derecha.
- *   Lo que hago: las tarjetas, en vertical; las de una misma fila, una detrás de otra (abajo).
+ *   Lo que hago: por columna en escritorio y en vertical en tableta y celular (abajo).
  *   Habilidades y proyectos: por posición en la rejilla (abajo).
  *   Contacto: la presentación, desde la izquierda; las tarjetas, desde la derecha.
  * Los lados fijos van en la prop from de cada Reveal; los que dependen de las columnas, aquí.
@@ -194,16 +194,57 @@
 }
 
 /*
- * Lo que hago a tres columnas (focus.css; en tableta van una debajo de otra): en cada fila, la
- * segunda y la tercera llegan un paso y dos pasos después. Siguen al scroll, sin entrada lateral.
+ * Lo que hago en tableta (focus.css): las tarjetas van una debajo de otra, a lo ancho, así que
+ * siguen al scroll; si entran a la vez, en cascada, un paso cada una.
+ */
+@media (min-width: 640px) and (max-width: 1039.98px) {
+  .focus__list > .reveal:nth-child(2) {
+    --reveal-start: calc(var(--motion-follow) + var(--motion-stagger));
+  }
+
+  .focus__list > .reveal:nth-child(n + 3) {
+    --reveal-start: calc(var(--motion-follow) + var(--motion-stagger) * 2);
+  }
+}
+
+/*
+ * Lo que hago a tres columnas: cada tarjeta entra desde su columna (la de la izquierda, desde la
+ * izquierda; la del centro sigue al scroll; la de la derecha, desde la derecha) y, en cada fila,
+ * la segunda y la tercera llegan un paso y dos pasos después.
  */
 @media (min-width: 1040px) {
+  .focus__list > .reveal:nth-child(3n + 1) {
+    --reveal-dir-x: -1;
+    --reveal-dir-y: 0;
+  }
+
   .focus__list > .reveal:nth-child(3n + 2) {
     --reveal-start: calc(var(--motion-follow) + var(--motion-stagger));
   }
 
   .focus__list > .reveal:nth-child(3n) {
     --reveal-start: calc(var(--motion-follow) + var(--motion-stagger) * 2);
+    --reveal-dir-x: 1;
+    --reveal-dir-y: 0;
+  }
+}
+
+/*
+ * La loseta del icono se asienta un paso después que su tarjeta: crece y endereza un giro leve.
+ * Solo escala y gira, sin opacity (no hay vidrio dentro, pero la tarjeta ya se encarga de
+ * aparecer). Hereda --reveal-start de su tarjeta. Con «reduce», no se aplica.
+ */
+@keyframes focus-icon-in {
+  from {
+    scale: 0.72;
+    rotate: -8deg;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .focus-card.reveal--visible .focus-icon {
+    animation: focus-icon-in var(--motion-duration) var(--motion-ease) backwards;
+    animation-delay: calc(var(--reveal-start, 0ms) + var(--motion-stagger));
   }
 }
 
