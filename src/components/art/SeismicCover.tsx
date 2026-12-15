@@ -1,4 +1,5 @@
 import Sticker from './Sticker.tsx'
+import WindowBar from './WindowBar.tsx'
 
 const WAVE_X = 44
 const WAVE_STEP = 4
@@ -71,15 +72,7 @@ export default function SeismicCover() {
         en vivo
       </text>
 
-      <path className="art-paper" d="M40 16 H312 A14 14 0 0 1 326 30 V48 H26 V30 A14 14 0 0 1 40 16 Z" />
-      <path className="art-none art-stroke" d="M26 48 H326" />
-      <circle className="art-ink" cx="44" cy="32" r="5" />
-      <circle className="art-accent art-stroke-thin" cx="60" cy="32" r="5" />
-      <circle className="art-none art-stroke-thin" cx="76" cy="32" r="5" />
-      <text className="art-small" x="92" y="36">
-        observatorio
-      </text>
-      <rect className="art-none art-stroke" x="26" y="16" width="300" height="190" rx="14" />
+      <WindowBar x={26} y={16} width={300} height={190} radius={14} buttonInset={18} title="observatorio" />
 
       {/* Árbol AVL */}
       <rect className="art-shadow" x="260" y="134" width="132" height="104" rx="12" />

@@ -9,7 +9,12 @@ export interface SocialLink {
 export interface Profile {
   name: string
   shortName: string
+  /** Iniciales del nombre: se muestran en el menú y como monograma si no hay `photo`. */
   initials: string
+  /** Nombre del archivo de la foto dentro de src/assets/, con extensión (p. ej. «photo.png»). */
+  photo?: string
+  /** Texto alternativo de la foto. Por defecto, el de `AboutSection.defaultPhotoAlt` con `name`. */
+  photoAlt?: string
   role: string
   summary: string
   about: string[]
@@ -36,6 +41,21 @@ export interface SkillGroup {
 
 export type ProjectCover = 'seismic' | 'graph' | 'rag' | 'map'
 
+/**
+ * Tipos de enlace externo de un proyecto. Cada uno es un campo opcional de `Project` y tiene su
+ * texto en `ProjectLinkLabels`: un tipo nuevo se añade aquí, en `Project` y en los textos.
+ */
+export type ProjectLinkKind = 'repo' | 'demo'
+
+/** Texto visible del enlace de cada tipo. */
+export type ProjectLinkLabels = Record<ProjectLinkKind, string>
+
+/** Enlace de un proyecto, listo para pintar. */
+export interface ProjectLink {
+  label: string
+  href: string
+}
+
 export interface Project {
   title: string
   description: string
@@ -44,7 +64,7 @@ export interface Project {
   cover: ProjectCover
   /** Nombre del archivo de la captura dentro de src/assets/, con extensión (p. ej. «mi-app.png»). */
   image?: string
-  /** Texto alternativo de la captura. Por defecto, «Captura de {title}». */
+  /** Texto alternativo de la captura. Por defecto, el de `ProjectsSection.defaultImageAlt` con `title`. */
   imageAlt?: string
   /** Enlace al código. Si se omite, no se muestra. */
   repo?: string

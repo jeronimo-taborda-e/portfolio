@@ -1,6 +1,7 @@
 import PixelSprite from './PixelSprite.tsx'
 import Sticker from './Sticker.tsx'
 import { TANK, TOWER } from './sprites.ts'
+import WindowBar from './WindowBar.tsx'
 
 /** Vértices del laberinto por donde avanza el convoy. */
 const NODES = {
@@ -82,15 +83,7 @@ export default function GraphCover() {
       <PixelSprite map={TOWER} x={251} y={143} size={3} className="art-accent-strong" />
       <PixelSprite map={TANK} x={192} y={136} size={3} className="art-sprite" />
 
-      <path className="art-paper" d="M56 16 H324 A16 16 0 0 1 340 32 V48 H40 V32 A16 16 0 0 1 56 16 Z" />
-      <path className="art-none art-stroke" d="M40 48 H340" />
-      <circle className="art-ink" cx="60" cy="32" r="5" />
-      <circle className="art-accent art-stroke-thin" cx="76" cy="32" r="5" />
-      <circle className="art-none art-stroke-thin" cx="92" cy="32" r="5" />
-      <text className="art-small" x="108" y="36">
-        main.py
-      </text>
-      <rect className="art-none art-stroke" x="40" y="16" width="300" height="204" rx="16" />
+      <WindowBar x={40} y={16} width={300} height={204} radius={16} title="main.py" />
 
       <Sticker x={322} y={32} angle={6} width={140} label="Python · Pygame" variant="paper" />
     </svg>

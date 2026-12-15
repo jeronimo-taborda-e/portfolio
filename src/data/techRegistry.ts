@@ -9,18 +9,7 @@
 // Las herramientas sin logo oficial no llevan `logo` y se pintan con un glifo genérico.
 // Todas las herramientas del registro, tengan logo oficial o no, se decoran dentro de los textos.
 
-/** Logo oficial de una herramienta. */
-export interface TechLogoDefinition {
-  /** Atributo `d` del icono de Simple Icons (viewBox 0 0 24 24). */
-  readonly path: string
-  /** Clase de src/styles/tech.css con el color de la marca. */
-  readonly colorClass: string
-}
-
-export interface TechDefinition {
-  /** Si se omite, la herramienta se pinta con el glifo genérico (en las etiquetas y en los textos). */
-  readonly logo?: TechLogoDefinition
-}
+import type { TechDefinition, TechLogoDefinition } from '../types/tech.ts'
 
 const REGISTRY = {
   // Lenguajes y formatos
@@ -142,7 +131,12 @@ const REGISTRY = {
   HTTP: {},
 } satisfies Record<string, TechDefinition>
 
-/** Nombre visible de una herramienta registrada. */
+/**
+ * Nombre visible de una herramienta registrada.
+ *
+ * Excepción deliberada a «los tipos van en src/types/»: se deriva de las claves del registro, así
+ * el registro es la única lista de nombres y un nombre que no esté registrado no compila.
+ */
 export type TechName = keyof typeof REGISTRY
 
 const TECH_REGISTRY: Readonly<Record<TechName, TechDefinition>> = REGISTRY

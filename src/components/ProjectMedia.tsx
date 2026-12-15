@@ -1,12 +1,15 @@
-import { getProjectImageUrl } from '../data/projectImages.ts'
+import { getAssetImageUrl } from '../data/assetImages.ts'
 import type { Project } from '../types/portfolio.ts'
 import { PROJECT_COVERS } from './art/projectCovers.ts'
 
-type ProjectMediaProps = Pick<Project, 'title' | 'cover' | 'image' | 'imageAlt'>
+type ProjectMediaProps = Pick<Project, 'cover' | 'image'> & {
+  /** Texto alternativo de la captura, ya resuelto. */
+  alt: string
+}
 
 /** Portada de un proyecto: su captura de src/assets/ o, si no la hay, su ilustración SVG. */
-export default function ProjectMedia({ title, cover, image, imageAlt }: ProjectMediaProps) {
-  const imageUrl = image === undefined ? undefined : getProjectImageUrl(image)
+export default function ProjectMedia({ cover, image, alt }: ProjectMediaProps) {
+  const imageUrl = image === undefined ? undefined : getAssetImageUrl(image)
 
   if (imageUrl !== undefined) {
     return (
@@ -14,7 +17,7 @@ export default function ProjectMedia({ title, cover, image, imageAlt }: ProjectM
         <img
           className="project__image"
           src={imageUrl}
-          alt={imageAlt ?? `Captura de ${title}`}
+          alt={alt}
           loading="lazy"
           decoding="async"
         />

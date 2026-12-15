@@ -2,12 +2,16 @@ import type { SkillGroup } from '../../types/portfolio.ts'
 import Reveal from '../motion/Reveal.tsx'
 import TechLabel from '../tech/TechLabel.tsx'
 import TechText from '../tech/TechText.tsx'
-import { formatCount } from './formatSkill.ts'
 
-type SkillCardProps = SkillGroup & { order: string }
+type SkillCardProps = SkillGroup & {
+  /** Número de orden de la tarjeta, ya formateado («01»). */
+  order: string
+  /** Recuento de sus herramientas, ya redactado («3 herramientas»). */
+  count: string
+}
 
 /** Tarjeta de una categoría: cabecera, descripción opcional y una baldosa por herramienta. */
-export default function SkillCard({ category, items, description, order }: SkillCardProps) {
+export default function SkillCard({ category, items, description, order, count }: SkillCardProps) {
   return (
     <Reveal className="skills__card">
       <div className="skills__head">
@@ -15,7 +19,7 @@ export default function SkillCard({ category, items, description, order }: Skill
         <span className="skills__index" aria-hidden="true">
           {order}
         </span>
-        <span className="skills__count">{formatCount(items.length)}</span>
+        <span className="skills__count">{count}</span>
       </div>
       {description && (
         <p className="skills__desc">

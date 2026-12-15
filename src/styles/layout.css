@@ -98,3 +98,10 @@
   border-radius: var(--radius-pill);
   font: 500 0.875rem/1.2 var(--font-ui);
 }
+
+/* Logos de herramientas (tech.css) en etiquetas y botones: algo mayores y con más aire. */
+.chip,
+.btn {
+  --tech-size: 1.15em;
+  --tech-gap: 0.45em;
+}

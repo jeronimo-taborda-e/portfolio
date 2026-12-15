@@ -116,7 +116,7 @@
 }
 
 /*
- * Baldosa de vidrio sutil: logo arriba y nombre debajo (ver tech.css). También es un
+ * Baldosa de vidrio sutil: logo arriba y nombre debajo (reglas siguientes). También es un
  * contenedor, para que el logo y el nombre se ajusten a su ancho y nunca se salgan.
  */
 .skills__tile {
@@ -135,6 +135,53 @@
     border-color 0.2s ease,
     background-color 0.2s ease,
     box-shadow 0.2s ease;
+}
+
+/*
+ * Logo y nombre de la baldosa (TechLabel, ver tech.css): el logo, grande, encima del nombre y
+ * los dos centrados. Como la baldosa es un contenedor, el logo y la letra se miden en cqi contra
+ * su ancho: un nombre largo («TypeScript», «APIs REST») nunca se sale, ni en la baldosa más
+ * estrecha.
+ *
+ * Reserva para navegadores sin container queries: medidas que caben en la baldosa más
+ * estrecha. Las variables con cqi van en @supports y no detrás de la reserva: una variable
+ * acepta cualquier valor al leer la hoja, así que la de cqi anularía la reserva.
+ */
+.skills__tile {
+  --tech-size: 2rem;
+  --tech-gap: 8px;
+}
+
+@supports (width: 1cqi) {
+  .skills__tile {
+    --tech-size: clamp(1.75rem, 40cqi, 2.25rem);
+    --tech-gap: clamp(6px, 7cqi, 10px);
+  }
+}
+
+.skills__tile .tech-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--tech-gap);
+  max-width: 100%;
+  /* Reserva sin container queries; el tamaño con cqi, detrás, lo descarta quien no lo entiende. */
+  font: 500 clamp(0.75rem, 0.5rem + 0.5vw, 0.875rem) / 1.2 var(--font-ui);
+  font-size: clamp(0.6875rem, 16cqi, 0.9375rem);
+  letter-spacing: -0.01em;
+  text-align: center;
+  /* Red de seguridad: si aun así no cupiera, un nombre de dos palabras se parte por el espacio. */
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.skills__tile .tech-label > .tech-logo {
+  margin: 0;
+}
+
+/* El glifo genérico (sin logo oficial) toma el violeta de los iconos para no verse apagado. */
+.skills__tile .tech-logo--generic {
+  color: var(--icon-ink);
 }
 
 .skills__tile .tech-logo {
@@ -251,6 +298,20 @@
   /* Estirada en los dos ejes: la proporción 6:5 ya no fija el ancho, solo el alto mínimo. */
   .skills__card:first-child .skills__tile {
     place-self: stretch;
+  }
+
+  /*
+   * Esas baldosas son más altas: el logo crece con ellas. Primero la reserva sin container
+   * queries y, en @supports, la medida con cqi.
+   */
+  .skills__card:first-child .skills__tile {
+    --tech-size: 2.5rem;
+  }
+
+  @supports (width: 1cqi) {
+    .skills__card:first-child .skills__tile {
+      --tech-size: clamp(2.25rem, 26cqi, 2.75rem);
+    }
   }
 
   /*

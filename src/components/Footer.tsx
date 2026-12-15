@@ -1,4 +1,4 @@
-import { profile } from '../data/portfolio.ts'
+import { footer, profile } from '../data/portfolio.ts'
 import TechText from './tech/TechText.tsx'
 
 const YEAR = new Date().getFullYear()
@@ -6,13 +6,11 @@ const YEAR = new Date().getFullYear()
 export default function Footer() {
   return (
     <footer className="footer edge">
-      <p>
-        © {YEAR} {profile.name}
-      </p>
+      <p>{footer.copyright(YEAR, profile.name)}</p>
       <p>
         <TechText text={profile.builtWith} />
       </p>
-      <a href="#inicio">Volver arriba ↑</a>
+      <a href={`#${footer.backToTop.target}`}>{footer.backToTop.label}</a>
     </footer>
   )
 }

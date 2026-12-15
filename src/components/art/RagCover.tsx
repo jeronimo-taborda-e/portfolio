@@ -1,4 +1,5 @@
 import Sticker from './Sticker.tsx'
+import WindowBar from './WindowBar.tsx'
 
 const CARD_X = 252
 const CARD_WIDTH = 118
@@ -45,15 +46,15 @@ export default function RagCover() {
       <rect className="art-soft" x="46" y="200.5" width="96" height="5" rx="2.5" />
       <circle className="art-accent-strong" cx="226" cy="203" r="6" />
 
-      <path className="art-none art-stroke" d="M22 48 H268" />
-      <circle className="art-ink" cx="42" cy="32" r="5" />
-      <circle className="art-accent art-stroke-thin" cx="58" cy="32" r="5" />
-      <circle className="art-none art-stroke-thin" cx="74" cy="32" r="5" />
-      <rect className="art-none art-stroke-thin" x="92" y="23" width="120" height="18" rx="9" />
-      <text className="art-small art-center" x="152" y="36">
-        localhost:8501
-      </text>
-      <rect className="art-none art-stroke" x="22" y="16" width="246" height="204" rx="14" />
+      <WindowBar
+        x={22}
+        y={16}
+        width={246}
+        height={204}
+        radius={14}
+        paperBody
+        address={{ text: 'localhost:8501', x: 92, width: 120, height: 18 }}
+      />
 
       {/* Fichas recuperadas */}
       {RESULTS.map(({ y, score }) => (

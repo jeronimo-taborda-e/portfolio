@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import PixelSprite from './PixelSprite.tsx'
 import { ENEMY, PLAYER } from './sprites.ts'
+import WindowBar from './WindowBar.tsx'
 
 const STARS = [
   [130, 50],
@@ -47,15 +48,7 @@ export default function GameWindow() {
         <PixelSprite map={ENEMY} x={100} y={164} size={4} className="art-accent-strong" />
       </g>
 
-      <path className="art-paper" d="M16 0 H244 A16 16 0 0 1 260 16 V32 H0 V16 A16 16 0 0 1 16 0 Z" />
-      <path className="art-none art-stroke" d="M0 32 H260" />
-      <circle className="art-ink" cx="20" cy="16" r="5" />
-      <circle className="art-accent art-stroke-thin" cx="36" cy="16" r="5" />
-      <circle className="art-none art-stroke-thin" cx="52" cy="16" r="5" />
-      <text className="art-small" x="68" y="20">
-        juego.py
-      </text>
-      <rect className="art-none art-stroke" width="260" height="208" rx="16" />
+      <WindowBar width={260} height={208} radius={16} title="juego.py" />
     </g>
   )
 }

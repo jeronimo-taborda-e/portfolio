@@ -1,6 +1,32 @@
+/*
+ * «Sobre mí»: título y retrato a un lado, texto al otro.
+ *   Celular y tableta: apilados (título, retrato y texto); el retrato no pasa de --photo-width.
+ *   Escritorio (≥900px): dos columnas; la de la izquierda mide lo que el retrato y el texto
+ *   queda centrado a su altura.
+ */
 .about {
+  /* Retrato: anillo con el degradado, paspartú de vidrio y la foto (o el monograma) dentro. */
+  --photo-width: min(72%, 17.5rem);
+  --photo-ring: 2px;
+  --photo-mat: clamp(7px, 1.2vw, 10px);
+  --photo-radius: var(--radius);
+  --photo-glow:
+    -28px -24px 80px -36px color-mix(in srgb, var(--violet) 55%, transparent),
+    28px 32px 80px -36px color-mix(in srgb, var(--cyan) 38%, transparent);
+  --photo-glow-strong:
+    -32px -28px 96px -32px color-mix(in srgb, var(--violet) 70%, transparent),
+    32px 36px 96px -32px color-mix(in srgb, var(--cyan) 50%, transparent);
+  /* Elevación al pasar el puntero: se anula con prefers-reduced-motion (al final). */
+  --photo-shift: var(--lift-lg);
   display: grid;
-  gap: clamp(28px, 5vw, 80px);
+  gap: clamp(40px, 6vw, 96px);
+}
+
+/* Título y retrato: aparecen uno detrás de otro (Reveal escalonado). */
+.about__intro {
+  display: grid;
+  justify-items: start;
+  gap: clamp(28px, 4vw, 44px);
 }
 
 .about h2 {
@@ -8,23 +34,158 @@
   font-size: clamp(2.25rem, 4.6vw, 3.5rem);
 }
 
-.about__body {
-  display: grid;
-  gap: 20px;
-  max-width: 62ch;
-  color: var(--muted);
-  font-size: 1.125rem;
+/*
+ * Marco del retrato (vidrio). Foto y monograma comparten marco y proporción, así que se
+ * cambian el uno por el otro sin mover nada. Es un contenedor: las iniciales se miden en cqi
+ * contra su ancho.
+ */
+.profile-photo {
+  position: relative;
+  container-type: inline-size;
+  width: var(--photo-width);
+  padding: var(--photo-mat);
+  border-radius: var(--photo-radius);
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.08), transparent 55%),
+    var(--surface);
+  box-shadow:
+    var(--shadow-lg) var(--shadow-color),
+    var(--photo-glow);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.about__body p:first-child {
+/* Anillo con el degradado violeta → cian, sobre el borde del paspartú. */
+.profile-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: var(--photo-ring);
+  border-radius: inherit;
+  background: var(--gradient);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0.85;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Reflejo de vidrio y filo de luz sobre la foto o el monograma. */
+.profile-photo::after {
+  content: '';
+  position: absolute;
+  inset: var(--photo-mat);
+  border-radius: calc(var(--photo-radius) - var(--photo-mat));
+  background: linear-gradient(155deg, rgb(255 255 255 / 0.12), transparent 32%);
+  box-shadow: inset 0 0 0 var(--border-w) rgb(255 255 255 / 0.1);
+  pointer-events: none;
+}
+
+/* Foto o monograma: proporción fija 4:5 y esquinas concéntricas con las del marco. */
+.profile-photo__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: calc(var(--photo-radius) - var(--photo-mat));
+}
+
+/* La caja mide 4:5 antes de que cargue la foto: no hay saltos. La cara suele ir arriba. */
+.profile-photo__image {
+  height: auto;
+  background-color: rgb(255 255 255 / 0.04);
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* Monograma: las iniciales sobre el degradado, con una luz blanca arriba y un toque rosa abajo. */
+.profile-monogram {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(70% 55% at 20% 10%, rgb(255 255 255 / 0.36), transparent 70%),
+    radial-gradient(65% 50% at 90% 100%, color-mix(in srgb, var(--pink) 55%, transparent), transparent 70%),
+    var(--gradient);
+  color: var(--on-accent);
+}
+
+/*
+ * El espaciado negativo también se aplica tras la última letra y descentra las iniciales: el
+ * relleno lo compensa. Un filo de luz bajo las letras les da un relieve sutil.
+ */
+.profile-monogram__initials {
+  padding-inline-end: 0.06em;
+  font: 700 6rem/1 var(--font-display);
+  font-size: 36cqi;
+  letter-spacing: -0.06em;
+  text-shadow: 0 0.02em 0 rgb(255 255 255 / 0.3);
+}
+
+/* Al pasar el puntero, el retrato se eleva, su luz crece y el anillo se enciende del todo. */
+@media (hover: hover) {
+  .profile-photo:hover {
+    transform: var(--photo-shift);
+    box-shadow:
+      var(--shadow-lg-hover) var(--shadow-color),
+      var(--photo-glow-strong);
+  }
+
+  .profile-photo:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Texto: una entradilla con más presencia, una línea de acento y los párrafos con aire. */
+.about__body {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.about__body > p:first-child {
+  position: relative;
+  padding-bottom: calc(1.5rem + 2px);
   color: var(--ink);
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
   line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+
+.about__body > p:first-child::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 56px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--gradient);
 }
 
 @media (min-width: 900px) {
   .about {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-    align-items: start;
+    --photo-width: 100%;
+    grid-template-columns: clamp(16.25rem, 26vw, 23.75rem) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(48px, 7vw, 112px);
+  }
+}
+
+/* Sin desplazamientos: el retrato solo cambia de luz. */
+@media (prefers-reduced-motion: reduce) {
+  .about {
+    --photo-shift: none;
   }
 }

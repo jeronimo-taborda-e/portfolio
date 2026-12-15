@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import Sticker from './Sticker.tsx'
+import WindowBar from './WindowBar.tsx'
 
 const ROADS = [
   'M74 150 C150 128 250 176 378 132',
@@ -79,16 +80,15 @@ export default function MapCover() {
         ))}
       </g>
 
-      <path className="art-paper" d="M88 16 H364 A14 14 0 0 1 378 30 V48 H74 V30 A14 14 0 0 1 88 16 Z" />
-      <path className="art-none art-stroke" d="M74 48 H378" />
-      <circle className="art-ink" cx="92" cy="32" r="5" />
-      <circle className="art-accent art-stroke-thin" cx="108" cy="32" r="5" />
-      <circle className="art-none art-stroke-thin" cx="124" cy="32" r="5" />
-      <rect className="art-none art-stroke-thin" x="146" y="23" width="132" height="18" rx="9" />
-      <text className="art-small art-center" x="212" y="36">
-        localhost:4200
-      </text>
-      <rect className="art-none art-stroke" x="74" y="16" width="304" height="200" rx="14" />
+      <WindowBar
+        x={74}
+        y={16}
+        width={304}
+        height={200}
+        radius={14}
+        buttonInset={18}
+        address={{ text: 'localhost:4200', x: 146, width: 132, height: 18 }}
+      />
 
       {/* Reporte */}
       <rect className="art-shadow" x="24" y="130" width="124" height="104" rx="12" />

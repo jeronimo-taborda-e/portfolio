@@ -97,11 +97,17 @@
   --motion-duration: 0.75s;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-distance: 26px;
+  /*
+   * Recorrido de una entrada lateral. Nunca pasa del margen de la página (--gutter: 5vw y 16px
+   * como mínimo): nada asoma por el borde ni crea scroll horizontal, tampoco en el celular.
+   */
+  --motion-distance-side: clamp(16px, 4vw, 48px);
   --motion-stagger: 80ms;
   /* Lo que espera un bloque que sigue a otro, como el contenido tras su título. */
   --motion-follow: calc(var(--motion-stagger) * 2);
   /* Escalonado dentro de un bloque que también aparece (las baldosas de una tarjeta). */
   --motion-distance-soft: calc(var(--motion-distance) / 2);
+  --motion-distance-side-soft: calc(var(--motion-distance-side) / 2);
   --motion-stagger-soft: calc(var(--motion-stagger) * 0.6);
 
   /* Medidas */
